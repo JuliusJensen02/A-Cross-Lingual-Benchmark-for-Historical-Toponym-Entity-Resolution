@@ -4,9 +4,13 @@
     python -m entity_matching.run --methods trained        # bi-encoder, DeepER, Ditto (GPU)
     python -m entity_matching.run --methods llm            # the three LLMs (only calls, no GPU)
     python -m entity_matching.run --methods llm_llama      # one method; without --methods: every method
+    python -m entity_matching.run --methods trained --seeds 42   # only these seeds (default: SEEDS in config.py)
+    python -m entity_matching.run --methods llm_openai llm_anthropic --llm-runs 2 3   # repeat the LLM runs
 
 Columns: dataset, combination (name), combination_number (1-13, as in the experiment table), method, seed,
-metrics. The trained methods run once per seed, the LLMs once (seed empty). Runs already in a results file are
+metrics. The trained methods run once per seed, the LLMs once per --llm-runs number: for an LLM the seed column
+holds the run number, empty for run 1 (the default) and 2, 3, ... for repeated runs, whose answers are saved in
+llm_answers/<provider>/run<N>/. Runs already in a results file are
 skipped, and the LLM answers are saved as they arrive, so the command can be stopped and started again at any
 time: it continues where it stopped. Every method has its own results file, so two computers running different
 methods never write the same file.
@@ -68,7 +72,8 @@ def append_row(method: str, row: dict):
         os.fsync(file.fileno())
 
 
-def main(methods: list[str]):
+def main(methods: list[str], seeds: list[int] | None = None, llm_runs: list[int] | None = None):
+    llm_seeds = ["" if run == 1 else run for run in (llm_runs or [1])]  # run 1 keeps the empty seed of before
     done = set().union(*(finished_runs(method) for method in methods))
     stopped = set()  # methods whose calls keep failing: not tried again until the next start
     # Combination by combination, so combination 1 (every category) is run for every test set and method first.
@@ -76,7 +81,7 @@ def main(methods: list[str]):
         for test_set in TEST_SETS:
             pairs = true_pairs = None
             for method in methods:
-                for seed in SEEDS if method in TRAINED_METHODS else [""]:
+                for seed in (seeds or SEEDS) if method in TRAINED_METHODS else llm_seeds:
                     key = (test_set.name, combination_name(combination), method, str(seed))
                     if key in done or method in stopped:
                         continue
@@ -116,4 +121,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--methods", nargs="+", choices=[*METHOD_GROUPS, *METHODS], default=METHODS,
                         help="methods or groups to run (default: every method)")
-    sys.exit(main(parse_methods(parser.parse_args().methods)))
+    parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS,
+                        help="seeds of the trained methods to run (default: %(default)s)")
+    parser.add_argument("--llm-runs", nargs="+", type=int, default=[1],
+                        help="run numbers of the LLMs (default: 1); 2 3 repeats every LLM run twice, each with "
+                             "its own answers in llm_answers/<provider>/run<N>/")
+    args = parser.parse_args()
+    if any(run < 1 for run in args.llm_runs):
+        parser.error("--llm-runs must be 1 or higher")
+    sys.exit(main(parse_methods(args.methods), args.seeds, args.llm_runs))

@@ -31,12 +31,14 @@ def predict_ditto(pairs, test_set, combination, seed) -> set[tuple[str, str]]:
 
 
 def predict_llm(provider, pairs, test_set, combination, seed) -> set[tuple[str, str]]:
-    """The LLM picks at most one candidate per query record. It needs no training, so the seed is not used. Every
-    answer is saved as it arrives (methods/llm/answers.py), so a stopped run continues where it stopped. A call
-    that keeps failing raises an LLMError."""
+    """The LLM picks at most one candidate per query record. It needs no training; the seed is the run number
+    ("" is run 1, see --llm-runs in run.py), and every run has its own answers file. Every answer is saved as it
+    arrives (methods/llm/answers.py), so a stopped run continues where it stopped. A call that keeps failing
+    raises an LLMError."""
     from entity_matching.methods.llm.answers import answer_all
 
-    answers = answer_all(pairs, provider, llm_answers_file(provider, test_set, combination), LLM_WORKERS[provider])
+    path = llm_answers_file(provider, test_set, combination, int(seed or 1))
+    answers = answer_all(pairs, provider, path, LLM_WORKERS[provider])
     return {(pair.query.id, match) for pair in pairs
             if (match := answers[(pair.query.dataset.label, pair.query.id)]) is not None}
 

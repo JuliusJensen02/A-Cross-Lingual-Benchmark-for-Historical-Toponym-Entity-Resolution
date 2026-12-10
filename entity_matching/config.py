@@ -41,7 +41,7 @@ LLM_METHODS = {"llm_llama": "llama", "llm_openai": "openai", "llm_anthropic": "a
 METHODS = TRAINED_METHODS + list(LLM_METHODS)
 METHOD_GROUPS = {"trained": TRAINED_METHODS, "llm": list(LLM_METHODS)}  # for --methods in run.py
 
-SEEDS = [13]  # the trained methods run once per seed, the LLMs once; 42 and 7 are kept for later runs
+SEEDS = [7, 13, 42]  # the trained methods run once per seed, the LLMs once; --seeds in train.py/run.py picks some
 
 BETA = 5.0                                          # F-beta used for threshold selection and reporting
 
@@ -77,6 +77,8 @@ def model_dir(method: str, test_set: TestSetName, combination: list[str], seed: 
     return MODELS_DIR / method / run_name(test_set, combination, seed)
 
 
-def llm_answers_file(provider: str, test_set: TestSetName, combination: list[str]) -> Path:
-    """e.g. llm_answers/llama/mehdie__name+name_variants.jsonl"""
-    return LLM_ANSWERS_DIR / provider / f"{test_set.name.lower()}__{combination_name(combination)}.jsonl"
+def llm_answers_file(provider: str, test_set: TestSetName, combination: list[str], run: int = 1) -> Path:
+    """e.g. llm_answers/llama/mehdie__name+name_variants.jsonl for run 1, and
+    llm_answers/llama/run2/mehdie__name+name_variants.jsonl for a repeated run (--llm-runs in run.py)."""
+    folder = LLM_ANSWERS_DIR / provider if run == 1 else LLM_ANSWERS_DIR / provider / f"run{run}"
+    return folder / f"{test_set.name.lower()}__{combination_name(combination)}.jsonl"

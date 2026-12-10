@@ -3,6 +3,7 @@
     python -m entity_matching.train
 
     python -m entity_matching.train --methods ditto     # only these
+    python -m entity_matching.train --seeds 42          # only these seeds (default: SEEDS in config.py)
 
 Models are written to entity_matching/models/<method>/<run name>/. A model is finished when its threshold.json
 exists: it is written last, and whole or not at all. Finished models are skipped and unfinished ones trained again
@@ -97,11 +98,11 @@ def write_threshold(out, content: dict):
 TRAINERS = {"bi_encoder": train_bi_encoder, "deeper": train_deeper, "ditto": train_ditto}
 
 
-def main(methods: list[str]):
+def main(methods: list[str], seeds: list[int] | None = None):
     # Combination by combination, so combination 1 (every category) is trained for every test set first.
     for combination in COMBINATIONS:
         for test_set in TEST_SETS:
-            for seed in SEEDS:
+            for seed in seeds or SEEDS:
                 for method in methods:
                     print(f"train {method}: {run_name(test_set, combination, seed)}")
                     try:
@@ -114,5 +115,6 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--methods", nargs="+", choices=TRAINED_METHODS, default=TRAINED_METHODS)
-    chosen = parser.parse_args().methods
-    main([method for method in TRAINED_METHODS if method in chosen])
+    parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS, help="seeds to train (default: %(default)s)")
+    args = parser.parse_args()
+    main([method for method in TRAINED_METHODS if method in args.methods], args.seeds)

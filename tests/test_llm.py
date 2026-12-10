@@ -118,7 +118,7 @@ def test_an_unknown_provider_is_rejected():
 def answers_file(monkeypatch, tmp_path):
     """predict_llm saves its answers in tmp_path; returns the file and the list of prompts asked."""
     path = tmp_path / "answers.jsonl"
-    monkeypatch.setattr(matching, "llm_answers_file", lambda provider, test_set, combination: path)
+    monkeypatch.setattr(matching, "llm_answers_file", lambda *args, **kwargs: path)
     monkeypatch.setenv("LLAMA_MODEL", "test-model")
     asked = []
     return path, asked

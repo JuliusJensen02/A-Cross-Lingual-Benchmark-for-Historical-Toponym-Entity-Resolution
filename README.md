@@ -72,7 +72,9 @@ python -m entity_matching.run --methods llm        # entity_matching/results/llm
 its own results file, so the two computers never write the same file. Both commands can be stopped (Ctrl+C, crash,
 power cut) and started again at any time and continue where they stopped: finished models and results are
 skipped, and every LLM answer is saved the moment it arrives in `entity_matching/results/llm_answers/` (commit them
-to continue on another computer). The trained methods run once per seed in `SEEDS`, the LLMs once.
+to continue on another computer). The trained methods run once per seed in `SEEDS` (7, 13, 42; `--seeds 42`
+runs only some), the LLMs once; `--llm-runs 2 3` repeats the LLM runs, with the run number in the `seed`
+column (empty = run 1) and the answers in `llm_answers/<provider>/run<N>/`.
 
 Results are precision, recall, F1 and F-beta (beta = 5) over the candidates of the test split; golden links
 missed by candidate generation are not counted. Recall is therefore the share of the golden links that survived
