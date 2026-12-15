@@ -1,0 +1,66 @@
+\begingroup
+  \small
+  \sisetup{group-separator={,}, group-minimum-digits=4, group-digits=integer}
+\begin{longtable}{l l
+      S[table-format=2.0]
+      S[table-format=6.0]
+      S[table-format=1.4]
+      S[table-format=1.2e-1, exponent-mode=scientific]
+      S[table-format=1.6]}
+  \caption{Candidate generation results per blocking method using title only, \textit{mehdie} (95 links), max km = 100.}\label{tab:blocking-title-mehdie} \\
+  \toprule
+    {Method} & {Title setting} & {$k$} & {Candidates} & {PC} & {PQ} & {RR} \\
+  \midrule
+\endfirsthead
+  \multicolumn{7}{l}{\small\itshape \tablename~\thetable{} -- continued from previous page} \\
+  \toprule
+  {Method} & {Title setting} & {$k$} & {Candidates} & {PC} & {PQ} & {RR} \\
+  \midrule
+\endhead
+  \midrule
+  \multicolumn{7}{r}{\small\itshape Continued on next page} \\
+\endfoot
+  \bottomrule
+\endlastfoot
+    PassJoin & $\tau$=1 & 1 & 6215 & 0.3158 & 4.83e-3 & 0.999973 \\
+    PassJoin & $\tau$=1 & 3 & 17296 & 0.3684 & 2.02e-3 & 0.999924 \\
+    PassJoin & $\tau$=1 & 5 & 27441 & 0.4105 & 1.42e-3 & 0.999880 \\
+    PassJoin & $\tau$=1 & 10 & 50697 & 0.4526 & 8.48e-4 & 0.999778 \\
+    QGrams & q=3, t=0.6 & 1 & 2796 & 0.1789 & 6.08e-3 & 0.999988 \\
+    QGrams & q=3, t=0.6 & 3 & 7049 & 0.2000 & 2.69e-3 & 0.999969 \\
+    QGrams & q=3, t=0.6 & 5 & 10482 & 0.2316 & 2.10e-3 & 0.999954 \\
+    QGrams & q=3, t=0.6 & 10 & 16948 & 0.2842 & 1.59e-3 & 0.999926 \\
+    QGrams & q=3, t=0.4 & 1 & 5692 & 0.1789 & 2.99e-3 & 0.999975 \\
+    QGrams & q=3, t=0.4 & 3 & 15056 & 0.1895 & 1.20e-3 & 0.999934 \\
+    QGrams & q=3, t=0.4 & 5 & 22949 & 0.2526 & 1.05e-3 & 0.999899 \\
+    QGrams & q=3, t=0.4 & 10 & 38417 & 0.3158 & 7.81e-4 & 0.999832 \\
+    PassJoin & $\tau$=2 & 1 & 11364 & 0.3368 & 2.82e-3 & 0.999950 \\
+    PassJoin & $\tau$=2 & 3 & 33283 & 0.4421 & 1.26e-3 & 0.999854 \\
+    PassJoin & $\tau$=2 & 5 & 54534 & 0.4947 & 8.62e-4 & 0.999761 \\
+    PassJoin & $\tau$=2 & 10 & 106005 & 0.5684 & 5.09e-4 & 0.999535 \\
+    MinHashLSH & n=2, thr=0.3 & 1 & 13081 & 0.2632 & 1.91e-3 & 0.999943 \\
+    MinHashLSH & n=2, thr=0.3 & 3 & 38147 & 0.3474 & 8.65e-4 & 0.999833 \\
+    MinHashLSH & n=2, thr=0.3 & 5 & 62330 & 0.4105 & 6.26e-4 & 0.999727 \\
+    MinHashLSH & n=2, thr=0.3 & 10 & 120172 & 0.4421 & 3.49e-4 & 0.999473 \\
+    MinHashLSH & n=2, thr=0.2 & 1 & 14210 & 0.2632 & 1.76e-3 & 0.999938 \\
+    MinHashLSH & n=2, thr=0.2 & 3 & 42443 & 0.3368 & 7.54e-4 & 0.999814 \\
+    MinHashLSH & n=2, thr=0.2 & 5 & 70515 & 0.4211 & 5.67e-4 & 0.999691 \\
+    MinHashLSH & n=2, thr=0.2 & 10 & 140070 & 0.4526 & 3.07e-4 & 0.999386 \\
+    LMKNNSearch & k=3 & 1 & 14341 & 0.3474 & 2.30e-3 & 0.999937 \\
+    LMKNNSearch & k=3 & 3 & 43023 & 0.4737 & 1.05e-3 & 0.999811 \\
+    LMKNNSearch & k=3 & 5 & 43023 & 0.4737 & 1.05e-3 & 0.999811 \\
+    LMKNNSearch & k=3 & 10 & 43023 & 0.4737 & 1.05e-3 & 0.999811 \\
+    LMKNNSearch & k=5 & 1 & 14341 & 0.3474 & 2.30e-3 & 0.999937 \\
+    LMKNNSearch & k=5 & 3 & 43023 & 0.4737 & 1.05e-3 & 0.999811 \\
+    LMKNNSearch & k=5 & 5 & 71705 & 0.4842 & 6.42e-4 & 0.999686 \\
+    LMKNNSearch & k=5 & 10 & 71705 & 0.4842 & 6.42e-4 & 0.999686 \\
+    TfidfKNN & k=3 & 1 & 14329 & 0.1579 & 1.05e-3 & 0.999937 \\
+    TfidfKNN & k=3 & 3 & 42985 & 0.2526 & 5.58e-4 & 0.999812 \\
+    TfidfKNN & k=3 & 5 & 42985 & 0.2526 & 5.58e-4 & 0.999812 \\
+    TfidfKNN & k=3 & 10 & 42985 & 0.2526 & 5.58e-4 & 0.999812 \\
+    TfidfKNN & k=5 & 1 & 14329 & 0.1579 & 1.05e-3 & 0.999937 \\
+    TfidfKNN & k=5 & 3 & 42985 & 0.2526 & 5.58e-4 & 0.999812 \\
+    TfidfKNN & k=5 & 5 & 71641 & 0.2842 & 3.77e-4 & 0.999686 \\
+    TfidfKNN & k=5 & 10 & 71641 & 0.2842 & 3.77e-4 & 0.999686 \\
+\end{longtable}
+\endgroup

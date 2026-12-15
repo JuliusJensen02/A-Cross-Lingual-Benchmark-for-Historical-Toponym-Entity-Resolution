@@ -1,0 +1,52 @@
+\begingroup
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+\begin{longtable}{rlrrrrrr}
+  \caption{F1 and F5 for entity matching on Wikidata (zh--ru). Bi-encoder, DeepER and Ditto: mean $\pm$ sample standard deviation over three seeds (7, 13, 42); GPT, Claude and Llama: mean $\pm$ sample standard deviation over three runs. The best mean per row and metric is shown in bold.}\label{tab:em_wikidata_zh_ru_f} \\
+  \toprule
+  & & \multicolumn{3}{c}{Supervised} & \multicolumn{3}{c}{LLM} \\
+  \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+  \# & Combination & Bi-encoder & DeepER & Ditto & GPT & Claude & Llama \\
+  \midrule
+\endfirsthead
+  \multicolumn{8}{l}{\small\itshape \tablename~\thetable{} -- continued from previous page} \\
+  \toprule
+  \# & Combination & Bi-encoder & DeepER & Ditto & GPT & Claude & Llama \\
+  \midrule
+\endhead
+  \midrule
+  \multicolumn{8}{r}{\small\itshape Continued on next page} \\
+\endfoot
+  \bottomrule
+\endlastfoot
+  \multicolumn{8}{l}{\textit{F1}} \\
+  1 & N+NV+AG+RG+T+C+D & 0.806{\scriptsize$\pm$0.005} & 0.801{\scriptsize$\pm$0.007} & \textbf{0.977}{\scriptsize$\pm$0.008} & 0.855{\scriptsize$\pm$0.002} & 0.849{\scriptsize$\pm$0.003} & 0.728{\scriptsize$\pm$0.001} \\
+  2 & N+NV & 0.169{\scriptsize$\pm$0.004} & 0.189{\scriptsize$\pm$0.011} & 0.439{\scriptsize$\pm$0.035} & 0.803{\scriptsize$\pm$0.003} & \textbf{0.824}{\scriptsize$\pm$0.004} & 0.701{\scriptsize$\pm$0.002} \\
+  3 & N+AG & 0.363{\scriptsize$\pm$0.002} & 0.334{\scriptsize$\pm$0.009} & \textbf{0.802}{\scriptsize$\pm$0.024} & 0.705{\scriptsize$\pm$0.006} & 0.697{\scriptsize$\pm$0.004} & 0.647{\scriptsize$\pm$0.002} \\
+  4 & N+RG & 0.272{\scriptsize$\pm$0.057} & 0.479{\scriptsize$\pm$0.006} & 0.817{\scriptsize$\pm$0.003} & \textbf{0.836}{\scriptsize$\pm$0.008} & 0.804{\scriptsize$\pm$0.002} & 0.686{\scriptsize$\pm$0.002} \\
+  5 & N+T & 0.110{\scriptsize$\pm$0.001} & 0.116{\scriptsize$\pm$0.000} & 0.571{\scriptsize$\pm$0.076} & \textbf{0.818}{\scriptsize$\pm$0.001} & 0.744{\scriptsize$\pm$0.002} & 0.710{\scriptsize$\pm$0.002} \\
+  6 & N+C & 0.388{\scriptsize$\pm$0.003} & 0.473{\scriptsize$\pm$0.001} & 0.596{\scriptsize$\pm$0.015} & \textbf{0.884}{\scriptsize$\pm$0.004} & 0.874{\scriptsize$\pm$0.004} & 0.728{\scriptsize$\pm$0.003} \\
+  7 & N+D & 0.145{\scriptsize$\pm$0.017} & 0.166{\scriptsize$\pm$0.002} & 0.379{\scriptsize$\pm$0.037} & \textbf{0.837}{\scriptsize$\pm$0.006} & 0.785{\scriptsize$\pm$0.003} & 0.674{\scriptsize$\pm$0.005} \\
+  8 & N+NV+D & 0.296{\scriptsize$\pm$0.040} & 0.261{\scriptsize$\pm$0.024} & 0.490{\scriptsize$\pm$0.025} & 0.843{\scriptsize$\pm$0.005} & \textbf{0.853}{\scriptsize$\pm$0.004} & 0.739{\scriptsize$\pm$0.002} \\
+  9 & N+RG+C & 0.495{\scriptsize$\pm$0.002} & 0.785{\scriptsize$\pm$0.000} & \textbf{0.900}{\scriptsize$\pm$0.002} & \textbf{0.900}{\scriptsize$\pm$0.005} & 0.877{\scriptsize$\pm$0.004} & 0.751{\scriptsize$\pm$0.003} \\
+  10 & N+AG+RG & 0.372{\scriptsize$\pm$0.001} & 0.567{\scriptsize$\pm$0.002} & \textbf{0.930}{\scriptsize$\pm$0.006} & 0.772{\scriptsize$\pm$0.004} & 0.771{\scriptsize$\pm$0.001} & 0.634{\scriptsize$\pm$0.002} \\
+  11 & N+T+C+D & 0.414{\scriptsize$\pm$0.002} & 0.482{\scriptsize$\pm$0.001} & 0.778{\scriptsize$\pm$0.007} & \textbf{0.919}{\scriptsize$\pm$0.002} & 0.881{\scriptsize$\pm$0.003} & 0.789{\scriptsize$\pm$0.002} \\
+  12 & N+RG+T & 0.542{\scriptsize$\pm$0.003} & 0.481{\scriptsize$\pm$0.012} & \textbf{0.871}{\scriptsize$\pm$0.007} & 0.855{\scriptsize$\pm$0.003} & 0.811{\scriptsize$\pm$0.008} & 0.720{\scriptsize$\pm$0.004} \\
+  13 & N & 0.099{\scriptsize$\pm$0.000} & 0.102{\scriptsize$\pm$0.000} & 0.258{\scriptsize$\pm$0.039} & \textbf{0.765}{\scriptsize$\pm$0.007} & 0.752{\scriptsize$\pm$0.007} & 0.636{\scriptsize$\pm$0.002} \\
+  \midrule
+  \multicolumn{8}{l}{\textit{F5}} \\
+  1 & N+NV+AG+RG+T+C+D & 0.977{\scriptsize$\pm$0.001} & 0.972{\scriptsize$\pm$0.006} & \textbf{0.994}{\scriptsize$\pm$0.004} & 0.985{\scriptsize$\pm$0.000} & 0.985{\scriptsize$\pm$0.000} & 0.967{\scriptsize$\pm$0.000} \\
+  2 & N+NV & 0.619{\scriptsize$\pm$0.001} & 0.664{\scriptsize$\pm$0.009} & 0.862{\scriptsize$\pm$0.018} & \textbf{0.964}{\scriptsize$\pm$0.004} & 0.939{\scriptsize$\pm$0.004} & 0.818{\scriptsize$\pm$0.003} \\
+  3 & N+AG & 0.877{\scriptsize$\pm$0.003} & 0.862{\scriptsize$\pm$0.005} & \textbf{0.971}{\scriptsize$\pm$0.001} & 0.957{\scriptsize$\pm$0.002} & 0.957{\scriptsize$\pm$0.002} & 0.938{\scriptsize$\pm$0.000} \\
+  4 & N+RG & 0.696{\scriptsize$\pm$0.014} & 0.913{\scriptsize$\pm$0.002} & \textbf{0.980}{\scriptsize$\pm$0.002} & 0.976{\scriptsize$\pm$0.004} & 0.975{\scriptsize$\pm$0.001} & 0.917{\scriptsize$\pm$0.002} \\
+  5 & N+T & 0.554{\scriptsize$\pm$0.002} & 0.566{\scriptsize$\pm$0.000} & 0.903{\scriptsize$\pm$0.010} & \textbf{0.961}{\scriptsize$\pm$0.004} & 0.950{\scriptsize$\pm$0.001} & 0.854{\scriptsize$\pm$0.002} \\
+  6 & N+C & 0.888{\scriptsize$\pm$0.000} & 0.917{\scriptsize$\pm$0.000} & 0.938{\scriptsize$\pm$0.006} & \textbf{0.978}{\scriptsize$\pm$0.003} & 0.976{\scriptsize$\pm$0.002} & 0.868{\scriptsize$\pm$0.004} \\
+  7 & N+D & 0.587{\scriptsize$\pm$0.009} & 0.580{\scriptsize$\pm$0.002} & 0.815{\scriptsize$\pm$0.008} & \textbf{0.961}{\scriptsize$\pm$0.003} & 0.943{\scriptsize$\pm$0.002} & 0.811{\scriptsize$\pm$0.010} \\
+  8 & N+NV+D & 0.678{\scriptsize$\pm$0.005} & 0.704{\scriptsize$\pm$0.003} & 0.879{\scriptsize$\pm$0.006} & \textbf{0.981}{\scriptsize$\pm$0.000} & 0.942{\scriptsize$\pm$0.003} & 0.836{\scriptsize$\pm$0.003} \\
+  9 & N+RG+C & 0.914{\scriptsize$\pm$0.000} & 0.968{\scriptsize$\pm$0.001} & \textbf{0.990}{\scriptsize$\pm$0.001} & 0.988{\scriptsize$\pm$0.001} & 0.984{\scriptsize$\pm$0.002} & 0.935{\scriptsize$\pm$0.000} \\
+  10 & N+AG+RG & 0.884{\scriptsize$\pm$0.000} & 0.934{\scriptsize$\pm$0.001} & \textbf{0.994}{\scriptsize$\pm$0.001} & 0.975{\scriptsize$\pm$0.001} & 0.976{\scriptsize$\pm$0.000} & 0.948{\scriptsize$\pm$0.001} \\
+  11 & N+T+C+D & 0.897{\scriptsize$\pm$0.001} & 0.919{\scriptsize$\pm$0.000} & 0.971{\scriptsize$\pm$0.004} & \textbf{0.990}{\scriptsize$\pm$0.002} & 0.981{\scriptsize$\pm$0.003} & 0.900{\scriptsize$\pm$0.002} \\
+  12 & N+RG+T & 0.736{\scriptsize$\pm$0.003} & 0.912{\scriptsize$\pm$0.003} & \textbf{0.983}{\scriptsize$\pm$0.004} & 0.979{\scriptsize$\pm$0.003} & 0.975{\scriptsize$\pm$0.003} & 0.929{\scriptsize$\pm$0.001} \\
+  13 & N & 0.516{\scriptsize$\pm$0.000} & 0.523{\scriptsize$\pm$0.000} & 0.741{\scriptsize$\pm$0.026} & \textbf{0.927}{\scriptsize$\pm$0.001} & 0.919{\scriptsize$\pm$0.003} & 0.755{\scriptsize$\pm$0.004} \\
+\end{longtable}
+\endgroup

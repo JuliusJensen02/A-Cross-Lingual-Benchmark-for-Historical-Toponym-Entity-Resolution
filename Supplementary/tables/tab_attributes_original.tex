@@ -1,0 +1,97 @@
+\begingroup
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{0.95}
+\begin{longtable}{lrrrrrr}
+  \caption{Attribute coverage (share of entities with a non-empty value) in the original datasets. Underlined attributes are retained in the minimized datasets, and attributes marked with \textsuperscript{c} were combined with other attributes into a single attribute.}\label{tab:attributes_original} \\
+  \toprule
+Attribute & \shortstack{Kima\\$N=14{,}341$} & \shortstack{Yaqut\\$N=15{,}904$} & \shortstack{Pleiades\\$N=42{,}417$} & \shortstack{Trismegistos\\$N=64{,}507$} & \shortstack{Wikidata ru\\$N=6{,}425$} & \shortstack{Wikidata zh\\$N=14{,}562$} \\
+  \midrule
+\endfirsthead
+  \multicolumn{2}{l}{\small\itshape \tablename~\thetable{} -- continued from previous page} \\
+  \toprule
+  Attribute & \shortstack{Kima\\$N=14{,}341$} & \shortstack{Yaqut\\$N=15{,}904$} & \shortstack{Pleiades\\$N=42{,}417$} & \shortstack{Trismegistos\\$N=64{,}507$} & \shortstack{Wikidata ru\\$N=6{,}425$} & \shortstack{Wikidata zh\\$N=14{,}562$} \\
+  \midrule
+\endhead
+  \midrule
+  \multicolumn{2}{r}{\small\itshape Continued on next page} \\
+\endfoot
+  \bottomrule
+\endlastfoot
+\texttt{title} & \(\underline{100.0\%}\) & \(\underline{100.0\%}\) & \(\underline{100.0\%}\) & -- & \(\underline{100.0\%}\) & \(\underline{100.0\%}\) \\
+\texttt{title\_ipa} & \(\underline{100.0\%}\) & \(\underline{100.0\%}\) & -- & -- & \(\underline{100.0\%}\) & \(\underline{100.0\%}\) \\
+\texttt{src\_id} & 100.0\% & 100.0\% & -- & -- & -- & -- \\
+\texttt{ccodes} & \(\underline{96.5\%}^{\mathrm{c}}\) & \(\underline{0.0\%}^{\mathrm{c}}\) & -- & -- & -- & -- \\
+\texttt{minmax} & \(\underline{100.0\%}\) & \(\underline{100.0\%}\) & -- & -- & -- & -- \\
+\texttt{timespans} & 100.0\% & 100.0\% & -- & -- & -- & -- \\
+\texttt{fclasses} & 2.0\% & 0.0\% & -- & -- & -- & -- \\
+\texttt{indexed} & 100.0\% & 100.0\% & -- & -- & -- & -- \\
+\texttt{flag} & 100.0\% & 100.0\% & -- & -- & -- & -- \\
+\texttt{review\_wd} & 0.0\% & 0.0\% & -- & -- & -- & -- \\
+\texttt{review\_tgn} & 0.0\% & 0.0\% & -- & -- & -- & -- \\
+\texttt{review\_whg} & 0.0\% & 0.0\% & -- & -- & -- & -- \\
+\texttt{dataset} & 100.0\% & 100.0\% & -- & -- & -- & -- \\
+\texttt{review\_md} & 0.0\% & 0.0\% & -- & -- & -- & -- \\
+\texttt{name\_parts} & 0.0\% & 0.0\% & -- & -- & -- & -- \\
+\texttt{links} & 60.7\% & 0.4\% & -- & -- & -- & -- \\
+\texttt{descriptions} & \(\underline{12.0\%}\) & \(\underline{16.7\%}\) & -- & -- & -- & -- \\
+\texttt{names} & \(\underline{100.0\%}^{\mathrm{c}}\) & \(\underline{100.0\%}^{\mathrm{c}}\) & -- & -- & -- & -- \\
+\texttt{geoms} & \(\underline{60.3\%}^{\mathrm{c}}\) & \(\underline{16.8\%}^{\mathrm{c}}\) & -- & -- & -- & -- \\
+\texttt{related} & \(\underline{97.1\%}^{\mathrm{c}}\) & \(\underline{28.1\%}^{\mathrm{c}}\) & -- & -- & -- & -- \\
+\texttt{types} & \(\underline{97.2\%}\) & \(\underline{100.0\%}\) & -- & -- & -- & -- \\
+\texttt{whens} & 0.0\% & 0.0\% & -- & -- & -- & -- \\
+\texttt{depictions} & 0.0\% & 0.0\% & -- & -- & -- & -- \\
+\texttt{description} & -- & -- & \(\underline{100.0\%}\) & -- & \(\underline{49.0\%}\) & \(\underline{40.0\%}\) \\
+\texttt{details} & -- & -- & \(\underline{76.4\%}\) & -- & -- & -- \\
+\texttt{place\_types} & -- & -- & \(\underline{100.0\%}\) & -- & -- & -- \\
+\texttt{names\_romanized} & -- & -- & \(\underline{64.5\%}^{\mathrm{c}}\) & -- & -- & -- \\
+\texttt{names\_greek} & -- & -- & \(\underline{6.9\%}^{\mathrm{c}}\) & \(\underline{22.8\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{names\_latin} & -- & -- & \(\underline{9.2\%}^{\mathrm{c}}\) & \(\underline{20.9\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{names\_by\_language} & -- & -- & \(\underline{29.9\%}^{\mathrm{c}}\) & -- & -- & -- \\
+\texttt{n\_names} & -- & -- & 100.0\% & -- & -- & -- \\
+\texttt{lat} & -- & -- & \(\underline{82.1\%}\) & \(\underline{38.2\%}\) & \(\underline{99.8\%}\) & \(\underline{93.2\%}\) \\
+\texttt{lon} & -- & -- & \(\underline{82.1\%}\) & \(\underline{38.2\%}\) & \(\underline{99.8\%}\) & \(\underline{93.2\%}\) \\
+\texttt{year\_from} & -- & -- & \(\underline{93.1\%}\) & -- & -- & -- \\
+\texttt{year\_to} & -- & -- & \(\underline{93.1\%}\) & -- & -- & -- \\
+\texttt{time\_periods} & -- & -- & 93.1\% & -- & -- & -- \\
+\texttt{connections\_out} & -- & -- & 26.5\% & -- & -- & -- \\
+\texttt{connections\_in} & -- & -- & 9.4\% & -- & -- & -- \\
+\texttt{ancient\_sources} & -- & -- & 11.5\% & -- & -- & -- \\
+\texttt{name\_standard} & -- & -- & -- & \(\underline{100.0\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{names\_egyptian} & -- & -- & -- & \(\underline{3.1\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{names\_coptic} & -- & -- & -- & \(\underline{1.0\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{modern\_name} & -- & -- & -- & \(\underline{11.1\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{ethnicon} & -- & -- & -- & 7.8\% & -- & -- \\
+\texttt{status} & -- & -- & -- & \(\underline{39.5\%}\) & -- & -- \\
+\texttt{location} & -- & -- & -- & 53.9\% & -- & -- \\
+\texttt{country} & -- & -- & -- & \(\underline{100.0\%}^{\mathrm{c}}\) & \(\underline{95.3\%}^{\mathrm{c}}\) & \(\underline{90.8\%}^{\mathrm{c}}\) \\
+\texttt{region} & -- & -- & -- & \(\underline{100.0\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{nomos\_code} & -- & -- & -- & \(\underline{96.6\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{provincia} & -- & -- & -- & \(\underline{100.0\%}^{\mathrm{c}}\) & -- & -- \\
+\texttt{begin\_date} & -- & -- & -- & \(\underline{41.1\%}\) & -- & -- \\
+\texttt{end\_date} & -- & -- & -- & \(\underline{41.1\%}\) & -- & -- \\
+\texttt{n\_texts} & -- & -- & -- & 100.0\% & -- & -- \\
+\texttt{n\_texts\_mentioning\_name} & -- & -- & -- & 100.0\% & -- & -- \\
+\texttt{text\_snippets} & -- & -- & -- & \(\underline{0.6\%}\) & -- & -- \\
+\texttt{variants} & -- & -- & -- & -- & \(\underline{17.0\%}^{\mathrm{c}}\) & \(\underline{41.6\%}^{\mathrm{c}}\) \\
+\texttt{wiki\_title} & -- & -- & -- & -- & \(\underline{70.2\%}\) & \(\underline{63.8\%}\) \\
+\texttt{coord\_source} & -- & -- & -- & -- & 100.0\% & 100.0\% \\
+\texttt{historical\_basis} & -- & -- & -- & -- & 77.8\% & 82.4\% \\
+\texttt{instance\_of\_label} & -- & -- & -- & -- & \(\underline{100.0\%}\) & \(\underline{100.0\%}\) \\
+\texttt{inception} & -- & -- & -- & -- & \(\underline{45.5\%}\) & \(\underline{24.7\%}\) \\
+\texttt{dissolved} & -- & -- & -- & -- & \(\underline{19.8\%}\) & \(\underline{19.1\%}\) \\
+\texttt{admin\_unit} & -- & -- & -- & -- & \(\underline{75.2\%}^{\mathrm{c}}\) & \(\underline{72.1\%}^{\mathrm{c}}\) \\
+\texttt{part\_of} & -- & -- & -- & -- & \(\underline{6.9\%}^{\mathrm{c}}\) & \(\underline{4.6\%}^{\mathrm{c}}\) \\
+\texttt{capital} & -- & -- & -- & -- & \(\underline{19.0\%}\) & \(\underline{7.9\%}\) \\
+\texttt{replaces} & -- & -- & -- & -- & \(\underline{11.0\%}^{\mathrm{c}}\) & \(\underline{7.2\%}^{\mathrm{c}}\) \\
+\texttt{replaced\_by} & -- & -- & -- & -- & \(\underline{11.8\%}^{\mathrm{c}}\) & \(\underline{15.7\%}^{\mathrm{c}}\) \\
+\texttt{neighbours} & -- & -- & -- & -- & \(\underline{8.0\%}\) & \(\underline{4.0\%}\) \\
+\texttt{on\_water} & -- & -- & -- & -- & 3.1\% & 1.6\% \\
+\texttt{on\_feature} & -- & -- & -- & -- & 2.1\% & 1.2\% \\
+\texttt{named\_after} & -- & -- & -- & -- & 3.0\% & 1.8\% \\
+\texttt{time\_period} & -- & -- & -- & -- & 1.1\% & 0.8\% \\
+\texttt{described\_by} & -- & -- & -- & -- & \(\underline{20.7\%}\) & \(\underline{7.0\%}\) \\
+\texttt{population} & -- & -- & -- & -- & \(\underline{33.9\%}\) & \(\underline{10.4\%}\) \\
+\texttt{elevation\_m} & -- & -- & -- & -- & 17.4\% & 8.3\% \\
+\end{longtable}
+\endgroup
