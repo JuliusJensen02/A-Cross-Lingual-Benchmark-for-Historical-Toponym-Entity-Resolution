@@ -1,0 +1,17 @@
+\begin{table}
+\centering
+\caption{Attribute categories, corresponding attributes, and their descriptions.}\label{tab:attribute_categories}
+\begin{tabular}{|l|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
+\hline
+Category & Attributes & Description \\
+\hline
+Names & \texttt{title} & Main name used for comparing toponyms across languages and scripts. \\
+Name Variants & \texttt{name\_variants}, \texttt{title\_ipa}, \texttt{wiki\_title} & Additional name forms that can be compared when titles differ. \\
+Absolute Geography & \texttt{lat}, \texttt{lon} & Geographic coordinates indicating the location of a toponym. \\
+Relational Geography & \texttt{country}, \texttt{capital}, \texttt{neighbours}, \texttt{population} & Information describing a toponym in relation to other places and the people living there. \\
+Temporal Attributes & \texttt{begin\_date}, \texttt{end\_date}, \texttt{inception}, \texttt{dissolved} & Dates indicating when a toponym was in use. \\
+Classification & \texttt{types}, \texttt{instance\_of\_label} & Information describing what kind of place a toponym refers to. \\
+Description & \texttt{details}, \texttt{described\_by}, \texttt{description}, \texttt{text\_snippets} & Additional information about a toponym provided in free text. \\
+\hline
+\end{tabular}
+\end{table}

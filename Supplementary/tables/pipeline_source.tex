@@ -1,0 +1,50 @@
+% Source of pipeline.pdf (Fig. 1). LNCS asks for TikZ graphics to be included as images.
+% Rebuild with: pdflatex pipeline_source.tex  (then rename pipeline_source.pdf to pipeline.pdf)
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[
+    >=latex,
+    box/.style={draw, rounded corners=2pt, fill=gray!12, align=center,
+                inner sep=2pt, minimum height=10mm, font=\footnotesize},
+    sbox/.style={box, fill=white, minimum height=8mm},
+    head/.style={font=\footnotesize\bfseries, anchor=north west},
+    arr/.style={->, thick}
+  ]
+  % Frames (drawn first, so they lie behind the boxes)
+  \draw[rounded corners=3pt, fill=gray!6] (3.0,-1.3) rectangle (11.9,1.75);
+  \node[head] at (3.1,1.7) {Candidate generation};
+  \draw[rounded corners=3pt, fill=gray!6] (0.0,-4.4) rectangle (8.75,-1.9);
+  \node[head] at (0.1,-1.95) {Entity matching};
+
+  % Row 1: candidate generation, left to right
+  \node[box, text width=24mm, align=left] (data) at (1.35,0.1)
+    {\textbf{Dataset pairs}\\Kima-Y\={a}q\={u}t\\Pleiades-Tm\\Wikidata-zh-ru};
+  \node[sbox, text width=20mm] (geo)  at (4.35,0.1)  {Geographical\\filter};
+  \node[sbox, text width=23mm] (str)  at (7.4,0.75) {String similarity\\(toponym)};
+  \node[sbox, text width=23mm] (ipa)  at (7.4,-0.55) {Phonetic similarity\\(IPA)};
+  \node[sbox, text width=17mm] (topk) at (10.55,0.1) {Merged\\top-$k$};
+
+  \draw[arr] (data.east) -- (geo.west);
+  \draw[thick] (geo.east) -- (5.85,0.1);
+  \draw[arr] (5.85,0.1) |- (str.west);
+  \draw[arr] (5.85,0.1) |- (ipa.west);
+  \draw[thick] (str.east) -- (9.1,0.75) -- (9.1,-0.55) -- (ipa.east);
+  \draw[arr] (9.1,0.1) -- (topk.west);
+
+  % Row 2: the split feeds both groups of EM methods, right to left
+  \node[box, text width=26mm] (split) at (10.55,-3.35) {\textbf{Split}\\Training, validation\\and test sets};
+  \node[sbox, text width=66mm] (train) at (4.3,-2.85)
+    {\textbf{Train and run}\\Bi-encoder, DeepER, Ditto};
+  \node[sbox, text width=66mm] (llm) at (4.3,-3.85)
+    {\textbf{LLM calls}\\Llama 3.3 70B, GPT-6 Luna, Claude Haiku 5.5};
+
+  \draw[arr] (topk.south) -- (split.north);
+  \draw[thick] (split.west) -- (8.2,-3.35);
+  \draw[arr] (8.2,-3.35) |- (train.east);
+  \draw[arr] (8.2,-3.35) |- (llm.east);
+\end{tikzpicture}
+\end{document}

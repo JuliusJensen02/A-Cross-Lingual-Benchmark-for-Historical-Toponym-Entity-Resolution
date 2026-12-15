@@ -1,0 +1,39 @@
+\begin{table}
+  \centering
+  \small
+  \sisetup{group-separator={,}, group-minimum-digits=4, group-digits=integer}
+  \caption{Candidate generation results per blocking method using both title and phonetic, max km = 100.}
+  \label{tab:blocking-methods}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}
+      l l l
+      S[table-format=2.0]
+      S[table-format=6.0]
+      S[table-format=1.4]
+      S[table-format=1.6]
+    }
+    \toprule
+    {Method} & {Title} & {Phonetic} & {$k$} & {Candidates} & {PC} & {RR} \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Kima-Yaqut} (95 links)} \\
+    PassJoin     & $\tau{=}1$           & $\tau{=}2$           & 10 & 105216 & 0.7474 & 0.999539 \\
+    Q-Grams      & $q{=}3$, $t{=}0.6$   & $q{=}3$, $t{=}0.4$   & 10 &  54454 & 0.6737 & 0.999761 \\
+    Min-Hash LSH & $n{=}2$, thr${=}0.3$ & $n{=}2$, thr${=}0.3$ & 10 & 138159 & 0.7263 & 0.999394 \\
+    TF-IDF kNN   & $k{=}5$              & $k{=}5$              & 10 & 135330 & 0.7579 & 0.999407 \\
+    LM kNN       & $k{=}5$              & $k{=}5$              & 10 & 138894 & 0.6842 & 0.999391 \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Pleiades-tm} (65 links)} \\
+    PassJoin     & $\tau{=}1$           & $\tau{=}2$           & 10 &  18953 & 0.6615 & 0.990951 \\
+    Q-Grams      & $q{=}3$, $t{=}0.6$   & $q{=}3$, $t{=}0.4$   & 10 &   1705 & 0.6000 & 0.999186 \\
+    Min-Hash LSH & $n{=}2$, thr${=}0.3$ & $n{=}2$, thr${=}0.2$ & 10 &  36840 & 0.8769 & 0.982411 \\
+    TF-IDF kNN   & $k{=}5$              & $k{=}5$              & 10 &  30872 & 0.9077 & 0.985261 \\
+    LM kNN       & $k{=}5$              & $k{=}5$              & 10 &  34530 & 0.8154 & 0.983514 \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Wikidata-zh-ru} (3,263 links)} \\
+    PassJoin     & $\tau{=}2$           & $\tau{=}2$           & 10 &  18172 & 0.1725 & 0.999806 \\
+    Q-Grams      & $q{=}3$, $t{=}0.4$   & $q{=}3$, $t{=}0.4$   & 10 &   7537 & 0.1226 & 0.999919 \\
+    Min-Hash LSH & $n{=}2$, thr${=}0.2$ & $n{=}2$, thr${=}0.2$ & 10 &  91662 & 0.4885 & 0.999020 \\
+    TF-IDF kNN   & $k{=}5$              & $k{=}5$              & 10 &  96063 & 0.6512 & 0.998973 \\
+    LM kNN       & $k{=}5$              & $k{=}5$              & 10 & 121370 & 0.8299 & 0.998703 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

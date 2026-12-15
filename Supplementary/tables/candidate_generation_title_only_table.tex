@@ -1,0 +1,39 @@
+\begin{table}
+  \centering
+  \small
+  \sisetup{group-separator={,}, group-minimum-digits=4, group-digits=integer}
+  \caption{Candidate generation results per blocking method using title only, max km = 100.}
+  \label{tab:blocking-title}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}
+      l l
+      S[table-format=2.0]
+      S[table-format=6.0]
+      S[table-format=1.4]
+      S[table-format=1.6]
+    }
+    \toprule
+    {Method} & {Title setting} & {$k$} & {Candidates} & {PC} & {RR} \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Kima-Yaqut} (95 links)} \\
+    PassJoin     & $\tau{=}2$                & 10 & 106005 & 0.5684 & 0.999535 \\
+    Q-Grams      & $q{=}3$, $t{=}0.4$        & 10 &  38417 & 0.3158 & 0.999832 \\
+    Min-Hash LSH & $n{=}2$, thr${=}0.2$      & 10 & 140070 & 0.4526 & 0.999386 \\
+    TF-IDF kNN   & $k{=}5$                   & 10 &  71641 & 0.2842 & 0.999686 \\
+    LM kNN       & $k{=}3$                   & 10 &  43023 & 0.4737 & 0.999811 \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Pleiades-Trismegistos} (65 links)} \\
+    PassJoin     & $\tau{=}2$                & 10 &  12543 & 0.3231 & 0.994012 \\
+    Q-Grams      & $q{=}3$, $t{=}0.4$        &  3 &    758 & 0.2769 & 0.999638 \\
+    Min-Hash LSH & $n{=}2$, thr${=}0.2$      & 10 &  34794 & 0.6769 & 0.983388 \\
+    TF-IDF kNN   & $k{=}5$                   & 10 &  19559 & 0.7538 & 0.990662 \\
+    LM kNN       & $k{=}5$                   & 10 &  19575 & 0.5538 & 0.990654 \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Wikidata-zh-ru} (3,263 links)} \\
+    PassJoin     & $\tau{=}2$                &  5 &   9502 & 0.1379 & 0.999898 \\
+    Q-Grams      & $q{=}3$, $t{=}0.4$        &  3 &   2982 & 0.0929 & 0.999968 \\
+    Min-Hash LSH & $n{=}2$, thr${=}0.2$      & 10 &  57206 & 0.4177 & 0.999389 \\
+    TF-IDF kNN   & $k{=}5$                   & 10 &  72426 & 0.6181 & 0.999226 \\
+    LM kNN       & $k{=}5$                   & 10 &  72810 & 0.7665 & 0.999222 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

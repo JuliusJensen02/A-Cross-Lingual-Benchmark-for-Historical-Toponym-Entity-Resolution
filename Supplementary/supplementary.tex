@@ -11,6 +11,8 @@
 \usepackage{multirow}
 \usepackage{longtable}
 \usepackage{siunitx}
+\usepackage{float}
+\floatplacement{table}{H}
 \usepackage{hyperref}
 
 \title{Contextual Enrichment for Cross-Lingual Toponym Entity Resolution:\\ Supplementary Material}
@@ -20,39 +22,52 @@
 \begin{document}
 \maketitle
 
-This document contains the complete results behind the summarised tables and figures in the paper.
-Sect.~\ref{sec:attributes} gives the attribute coverage of the original datasets, before attributes were removed.
-Sections~\ref{sec:geo}--\ref{sec:em} give the full results for every threshold, parameter setting and attribute subset,
-of which the paper only shows a selection. Sect.~\ref{sec:paper} repeats the tables included in the paper.
+This document contains all tables for the study.
+Sect.~\ref{sec:datasets} describes the datasets and their attributes,
+Sections~\ref{sec:geo}--\ref{sec:blocking-title} give the candidate generation results,
+and Sect.~\ref{sec:em} gives the entity matching results.
 
-\section{Attribute Coverage in the Original Datasets}\label{sec:attributes}
+\section{Datasets and Attributes}\label{sec:datasets}
+\input{tables/tab_datasets}
 \input{tables/tab_attributes_original}
+\input{tables/tab_attributes_minimized}
+\input{tables/tab_attribute_categories}
 
+\clearpage
 \section{Geographical Filtering}\label{sec:geo}
+\input{tables/candidate_generation_geo}
 \input{tables/tab_blocking_results}
 
-\section{Blocking on Title and Phonetic Representation}
+\clearpage
+\section{Blocking on Title and Phonetic Representation}\label{sec:blocking-title-phonetic}
+\input{tables/candidate_generation_title_and_phonetic_table}
 \input{tables/tab_blocking_methods_mehdie_1}
 
 \input{tables/tab_blocking_methods_pleiades_tm_1}
 
 \input{tables/tab_blocking_methods_zh_ru_1}
 
-\section{Blocking on Phonetic Representation Only}
+\clearpage
+\section{Blocking on Phonetic Representation Only}\label{sec:blocking-phonetic}
+\input{tables/candidate_generation_phonetic_only_table}
 \input{tables/tab_blocking_phonetic_mehdie}
 
 \input{tables/tab_blocking_phonetic_pleiades_tm}
 
 \input{tables/tab_blocking_phonetic_zh_ru}
 
-\section{Blocking on Title Only}
+\clearpage
+\section{Blocking on Title Only}\label{sec:blocking-title}
+\input{tables/candidate_generation_title_only_table}
 \input{tables/tab_blocking_title_mehdie}
 
 \input{tables/tab_blocking_title_pleiades_tm}
 
 \input{tables/tab_blocking_title_zh_ru}
 
-\section{Entity Matching per Attribute Subset}\label{sec:em}
+\clearpage
+\section{Entity Matching}\label{sec:em}
+\input{tables/all_attributes}
 \input{tables/tab_em_mehdie_pr}
 
 \input{tables/tab_em_mehdie_f}
@@ -64,15 +79,4 @@ of which the paper only shows a selection. Sect.~\ref{sec:paper} repeats the tab
 \input{tables/tab_em_wikidata_zh_ru_pr}
 
 \input{tables/tab_em_wikidata_zh_ru_f}
-
-\clearpage
-\section{Tables Included in the Paper}\label{sec:paper}
-\input{../02_Figures/tab_datasets}
-\input{../02_Figures/tab_attributes_minimized}
-\input{../02_Figures/tab_attribute_categories}
-\input{../02_Figures/candidate_generation_geo}
-\input{../02_Figures/candidate_generation_title_only_table}
-\input{../02_Figures/candidate_generation_phonetic_only_table}
-\input{../02_Figures/candidate_generation_title_and_phonetic_table}
-\input{../02_Figures/all_attributes}
 \end{document}
