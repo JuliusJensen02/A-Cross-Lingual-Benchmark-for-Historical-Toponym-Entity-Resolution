@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+type: software
+title: "Contextual Enrichment for Cross-Lingual Toponym Entity Resolution: A Comparative Study (code, data and supplementary material)"
+abstract: >-
+  Code, datasets, results and supplementary tables for a comparative study of which
+  types of contextual information (name variants, absolute and relational geography,
+  temporal, classification and descriptive attributes) help entity matching of
+  historical place names (toponyms) across gazetteers in different languages and
+  scripts (MEHDIE: Kima-Yaqut, Pleiades-Trismegistos, Wikidata zh-ru).
+authors:
+  - given-names: Emilie
+    family-names: Schultz
+    affiliation: Aalborg University
+  - given-names: Jens K.
+    family-names: Gade
+    affiliation: Aalborg University
+  - given-names: Julius A. B.
+    family-names: Jensen
+    affiliation: Aalborg University
+  - given-names: Markus H.
+    family-names: Hundborg
+    affiliation: Aalborg University
+  - given-names: Nedim
+    family-names: Spahic
+    affiliation: Aalborg University
+  - given-names: Peter B.
+    family-names: Verdoner
+    affiliation: Aalborg University
+  - given-names: Tomer
+    family-names: Sagi
+    affiliation: Aalborg University
+repository-code: "https://github.com/JuliusJensen02/Contextual-Enrichment-for-Cross-Lingual-Toponym-Entity-Resolution"
+license: MIT
+version: 1.0.0
+keywords:
+  - entity resolution
+  - entity matching
+  - toponyms
+  - historical gazetteers
+  - cross-lingual
+  - digital humanities
+  - blocking
+  - large language models

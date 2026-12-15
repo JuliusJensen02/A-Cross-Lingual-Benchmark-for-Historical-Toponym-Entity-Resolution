@@ -4,6 +4,19 @@ Entity resolution of historical place names (toponyms) across gazetteers in diff
 The main question is which **type of information** (attribute category) helps entity matching most: the
 matching methods are run with different combinations of attribute categories and compared.
 
+This repository accompanies the paper _Contextual Enrichment for Cross-Lingual Toponym Entity Resolution: A
+Comparative Study_ (E. Schultz, J. K. Gade, J. A. B. Jensen, M. H. Hundborg, N. Spahic, P. B. Verdoner, T. Sagi,
+Aalborg University). It contains the code, the datasets, every result and the supplementary tables of the paper.
+To cite it, see [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button).
+
+| What | Where |
+|---|---|
+| Supplementary material (all tables of the study) | [Supplementary/](Supplementary/README.md), `Supplementary/supplementary.pdf` |
+| Datasets, golden links, sources and licenses | [datasets/](datasets/README.md) |
+| Candidate generation results | `candidate_generation/results/*.csv` |
+| Entity matching results (one file per method) | `entity_matching/results/<method>.csv` |
+| Every LLM answer | `entity_matching/results/llm_answers/<provider>/` |
+
 ## Pipeline
 
 ```
@@ -80,6 +93,25 @@ Results are precision, recall, F1 and F-beta (beta = 5) over the candidates of t
 missed by candidate generation are not counted. Recall is therefore the share of the golden links that survived
 candidate generation, not of all golden links; end-to-end recall is the candidate generation recall times this.
 
+### Reproducing the LLM results without the LLM servers
+
+The Llama server is only reachable from the AAU network, and the OpenAI and Anthropic models need paid API keys,
+but neither is needed to reproduce the LLM results: every answer is committed in `llm_answers/`, and an answer is
+reused whenever the query, its candidates and the model name match. Set only the model names the answers were
+saved with, move the results file away and run the method again; no call is made:
+
+```
+# in .env or the environment; no URL or API token needed
+LLAMA_MODEL=llama3.3-70B
+OPENAI_MODEL=gpt-6-luna
+CLAUDE_MODEL=claude-haiku-5-5
+
+python -m entity_matching.run --methods llm --llm-runs 1 2 3
+```
+
+The trained methods (bi-encoder, DeepER, Ditto) have to be trained again (GPU): the trained models are not in the
+repository because of their size. Their results per seed are in `entity_matching/results/`.
+
 ## Setup
 
 ```
@@ -93,3 +125,10 @@ The LLM methods read their provider settings from environment variables or a `.e
 `entity_matching/methods/llm/llm.py`; check them with `python -m entity_matching.methods.llm.check_env`.
 The trained models go to `entity_matching/models/`, or to `MODELS_DIR` when it is set in `.env` (Ditto's models take
 about 63 GB per seed). Run every command from the repository root.
+
+## License
+
+The code is licensed under the [MIT License](LICENSE), except the files adapted from
+[megagonlabs/ditto](https://github.com/megagonlabs/ditto) in `entity_matching/methods/ditto/`, which keep their
+Apache 2.0 license. The datasets are derived from third-party gazetteers and keep the licenses of their sources;
+see [datasets/README.md](datasets/README.md#sources-and-licenses).
