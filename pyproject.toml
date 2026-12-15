@@ -1,10 +1,10 @@
-# Makes the folders of the repo importable Python packages (data_loader, candidate_generation,
-# experiments, Methods), so no code needs sys.path tricks. Install once, in the venv:
+# Makes the folders of the repo importable Python packages (data_loader, dataset_preparation,
+# candidate_generation, entity_matching), so no code needs sys.path tricks. Install once, in the venv:
 #
 #   pip install -r requirements.txt
 #   pip install -e .
 #
-# Then run modules from anywhere, e.g. python -m candidate_generation.run
+# Then import them from anywhere. Run the commands from the repository root, since the data paths are relative to it.
 # Dependencies stay in requirements.txt (see the GPU note there).
 
 [build-system]
@@ -17,7 +17,7 @@ version = "1.0.0"
 requires-python = ">=3.11"
 
 [tool.setuptools.packages.find]
-include = ["data_loader*", "candidate_generation*", "experiments*", "Methods*"]
+include = ["data_loader*", "dataset_preparation*", "candidate_generation*", "entity_matching*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
