@@ -47,15 +47,18 @@ datasets/00_original_datasets ─► 01_cleaned_datasets ─► 02_minimized_dat
 `entity_matching/data_preparation.py` loads the labelled candidates of a split as `Pair`s (a query record, its
 candidate records and their labels) with only the title and the requested attribute categories filled in:
 
-| Category | Record fields |
-|---|---|
-| names (always included) | `title` |
-| `name_variants` | `title_ipa`, `name_variants`, `wiki_title` |
-| `absolute_geography` | `lat`, `lon` |
-| `relational_geography` | `country` (+ `capital`, `neighbours`, `population` in Wikidata) |
-| `temporal` | `begin_date`, `end_date` / `inception`, `dissolved` |
-| `classification` | `types` / `instance_of_label` |
-| `description` | `description`, `details`, `text_snippets`, `described_by` (as available) |
+| Category | Short name | Record fields |
+|---|---|---|
+| names (always included) | `N` | `title` |
+| `name_variants` | `NV` | `title_ipa`, `name_variants`, `wiki_title` |
+| `absolute_geography` | `AG` | `lat`, `lon` |
+| `relational_geography` | `RG` | `country` (+ `capital`, `neighbours`, `population` in Wikidata) |
+| `temporal` | `T` | `begin_date`, `end_date` / `inception`, `dissolved` |
+| `classification` | `C` | `types` / `instance_of_label` |
+| `description` | `D` | `description`, `details`, `text_snippets`, `described_by` (as available) |
+
+The short names are used in file names, e.g. `llm_answers/openai/mehdie__N+NV+D.jsonl` for the title, name
+variants and description (full names made the paths too long for Windows); the results files use the full names.
 
 `entity_matching/config.py` sets the 13 combinations of attribute categories (numbered as in the experiment table,
 combination 1 is every category and combination 13 the title alone), the seeds and the methods. Training and

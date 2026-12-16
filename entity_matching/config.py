@@ -59,8 +59,21 @@ LLM_WORKERS = {"llama": 2, "openai": 8, "anthropic": 8}
 
 
 def combination_name(combination: list[str]) -> str:
-    """e.g. name+name_variants+description; the title alone is "name"."""
+    """e.g. name+name_variants+description; the title alone is "name". Used in the results files."""
     return "+".join(["name", *combination])
+
+
+# Short names of the categories, as in the paper (Fig. 1), for file names: the full names made paths longer than
+# Windows allows (260 characters).
+CATEGORY_ABBREVIATIONS = {
+    "name": "N", "name_variants": "NV", "absolute_geography": "AG", "relational_geography": "RG",
+    "temporal": "T", "classification": "C", "description": "D",
+}
+
+
+def combination_short_name(combination: list[str]) -> str:
+    """e.g. N+NV+D for name+name_variants+description; the title alone is "N". Used in file names."""
+    return "+".join(CATEGORY_ABBREVIATIONS[category] for category in ["name", *combination])
 
 
 def combination_number(combination: list[str]) -> int:
@@ -78,7 +91,7 @@ def model_dir(method: str, test_set: TestSetName, combination: list[str], seed: 
 
 
 def llm_answers_file(provider: str, test_set: TestSetName, combination: list[str], run: int = 1) -> Path:
-    """e.g. llm_answers/llama/mehdie__name+name_variants.jsonl for run 1, and
-    llm_answers/llama/run2/mehdie__name+name_variants.jsonl for a repeated run (--llm-runs in run.py)."""
+    """e.g. llm_answers/llama/mehdie__N+NV.jsonl for run 1, and
+    llm_answers/llama/run2/mehdie__N+NV.jsonl for a repeated run (--llm-runs in run.py)."""
     folder = LLM_ANSWERS_DIR / provider if run == 1 else LLM_ANSWERS_DIR / provider / f"run{run}"
-    return folder / f"{test_set.name.lower()}__{combination_name(combination)}.jsonl"
+    return folder / f"{test_set.name.lower()}__{combination_short_name(combination)}.jsonl"
