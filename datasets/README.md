@@ -32,6 +32,12 @@ records, while a reviewed link in the raw export `em/MEHDIE/em_internal.csv` poi
 checked by hand and kept), links every Kima record of a matched place to the Yaqut record, writes
 `em/MEHDIE/em_propagated.csv` (83 places, 191 links) and relabels the stored Kima-Yaqut splits without changing them.
 
+`em/MEHDIE/candidate_matches_for_review.csv` lists likely missing Kima-Yaqut matches: the 249 test candidates that
+Claude chose with all attributes but that are not golden links, ranked by how many of the 117 saved LLM answers for
+the query (3 models x 3 runs x 13 attribute combinations) chose the same candidate. The `verdict` column holds the
+manual review so far (`Match`, `Not a match`, `Unsure`, or empty when not yet reviewed). Pairs confirmed as matches
+will be added to the golden links in a later release; they are not golden links yet.
+
 al-Thurayya is left out of the train/validation/test splits (MEHDIE is Kima-Yaqut there): only 19 of the 114
 MEHDIE golden links involve it.
 
