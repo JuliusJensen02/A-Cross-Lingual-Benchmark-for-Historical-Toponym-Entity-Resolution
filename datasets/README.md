@@ -22,8 +22,15 @@ lists every dataset and test set with its files.
 | `03_candidate_generation/` | the candidates of every pair of datasets: `{"candidates": {source id: [target ids, best first]}}` | `candidate_generation/main.py --export` |
 | `04_train_validation_test/` | the labelled candidates split 60/20/20 per test set: `source_dataset, source_id, target_dataset, target_id, label` | `dataset_preparation/create_train_validation_test_sets.py` |
 
-The golden links: `em/MEHDIE/em_internal.csv` (only the rows with `link_type` `same_as` are links),
-`em/Pleades_Trismegistos/em.tsv` (`pleiades_id`, `trismegistos_id`) and `em/Wikidata-zh-ru/em.tsv` (`id_1`, `id_2`).
+The golden links: `em/MEHDIE/em_propagated.csv`, `em/Pleades_Trismegistos/em.tsv` (`pleiades_id`,
+`trismegistos_id`) and `em/Wikidata-zh-ru/em.tsv` (`id_1`, `id_2`).
+
+Kima was uploaded to MEHDIE in 21 overlapping regional datasets, so one Kima place (`src_id`) can appear as up to 12
+records, while a reviewed link in the raw export `em/MEHDIE/em_internal.csv` points to only one of them.
+`dataset_preparation/propagate_kima_matches.py` decides each Kima place - Yaqut record pair by the `same_as` and
+`different` reviews of all copies of the place (a match when `same_as` reviews are at least as many; the 5 ties were
+checked by hand and kept), links every Kima record of a matched place to the Yaqut record, writes
+`em/MEHDIE/em_propagated.csv` (83 places, 191 links) and relabels the stored Kima-Yaqut splits without changing them.
 
 al-Thurayya is left out of the train/validation/test splits (MEHDIE is Kima-Yaqut there): only 19 of the 114
 MEHDIE golden links involve it.
