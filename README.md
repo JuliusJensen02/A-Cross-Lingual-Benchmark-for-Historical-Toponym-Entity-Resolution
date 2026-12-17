@@ -1,4 +1,4 @@
-# A Cross Lingual Benchmark for Historical Toponym Entity Resolution
+# A Cross-Lingual Benchmark for Historical Toponym Entity Resolution
 
 
 Entity resolution of historical place names (toponyms) across gazetteers in different languages and scripts.
