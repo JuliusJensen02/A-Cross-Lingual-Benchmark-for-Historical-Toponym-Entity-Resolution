@@ -1,4 +1,5 @@
-# Contextual Enrichment for Cross-Lingual Toponym Entity Resolution
+# A Cross Lingual Benchmark for Historical Toponym Entity Resolution
+
 
 Entity resolution of historical place names (toponyms) across gazetteers in different languages and scripts.
 The main question is which **type of information** (attribute category) helps entity matching most: the
