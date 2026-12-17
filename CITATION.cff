@@ -31,7 +31,7 @@ authors:
     family-names: Sagi
     affiliation: Aalborg University
 repository-code: "https://github.com/JuliusJensen02/Contextual-Enrichment-for-Cross-Lingual-Toponym-Entity-Resolution"
-license: "MIT, CC-BY-4.0"
+license: MIT
 version: 1.0.0
 keywords:
   - entity resolution
