@@ -28,5 +28,10 @@ This license covers the source code of this repository. Exceptions:
 - entity_matching/methods/ditto/model.py and dataset.py are adapted from
   megagonlabs/ditto and remain under the Apache License 2.0
   (entity_matching/methods/ditto/LICENSE).
-- The datasets in datasets/ are derived from third-party sources and keep the
-  licenses of those sources; see datasets/README.md ("Sources and licenses").
+- The datasets (datasets/), results (candidate_generation/results/,
+  entity_matching/results/, including the LLM answers), the supplementary
+  material (Supplementary/) and the documentation are licensed under the
+  Creative Commons Attribution 4.0 International license (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/.
+- The datasets are derived from third-party sources, whose licenses also apply
+  to the data taken from them; see datasets/README.md ("Sources and licenses").
