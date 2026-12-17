@@ -79,22 +79,22 @@ Kima records have 2000-2000 or 1800-1800.
 ## Sources and licenses
 
 Every file in `datasets/` is derived from the sources below: records were selected, columns selected, renamed and
-combined, and IPA transcriptions added. Each source keeps its own license, and the derived files are shared under
-the same terms. The dates are when the extracts were added to this repository.
+combined, and IPA transcriptions added. Our own contributions (the cleaned and minimized datasets, the candidate
+sets and the train/validation/test splits) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+in addition to the license of each source, which still applies to the data taken from it. The dates are when the
+extracts were added to this repository.
 
 | Data | Source | License | Added |
 |---|---|---|---|
 | Pleiades (`pleiades.tsv`) | [Pleiades](https://pleiades.stoa.org/), data dumps ([pleiades.datasets](https://doi.org/10.5281/zenodo.1193921)) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ([credits](https://pleiades.stoa.org/credits)) | 2026-11-02 |
 | Trismegistos (`trismegistos.tsv`) | [Trismegistos Places](https://www.trismegistos.org/geo/), KU Leuven | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([data services](https://www.trismegistos.org/dataservices/), [terms of use](https://www.trismegistos.org/terms-of-use.html)) | 2026-11-03 |
 | Papyri linked to Trismegistos places (`trismegistos_texts.tsv`, `text_snippets`) | [papyri.info](https://papyri.info/) ([idp.data](https://github.com/papyri/idp.data): HGV, DDbDP, DCLP) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), attribution to the respective projects | 2026-11-02 |
-| Pleiades-Trismegistos golden links (`em/Pleades_Trismegistos/`) | Pleiades references, Trismegistos' Pleiades links, and [PAThs](https://atlas.paths-erc.eu/) `exactMatch` links | as Pleiades and Trismegistos (CC BY 3.0, CC BY-SA 4.0); PAThs data: [CC BY-NC-SA 4.0](https://github.com/paths-erc/docs) | 2026-11-03 |
+| Pleiades-Trismegistos golden links (`em/Pleades_Trismegistos/`) | Pleiades references and Trismegistos' Pleiades links (the `sources` column also notes where [PAThs](https://atlas.paths-erc.eu/) confirms a link; no link is based on PAThs alone) | as Pleiades and Trismegistos (CC BY 3.0, CC BY-SA 4.0) | 2026-11-03 |
 | Wikidata zh and ru, golden links (`Wikidata-zh-ru/`) | [Wikidata](https://www.wikidata.org/) | [CC0 1.0](https://www.wikidata.org/wiki/Wikidata:Licensing) | 2026-11-05 |
-| Kima, Yaqut, al-Thurayya, golden links (`MEHDIE/`) | Exported from the [MEHDIE](https://doi.org/10.5281/zenodo.8107495) database (World Historical Gazetteer format) | no public license; see below | 2026-11-02 |
+| Kima, Yaqut, al-Thurayya, golden links (`MEHDIE/`) | Exported from the [MEHDIE](https://doi.org/10.5281/zenodo.8107495) database (World Historical Gazetteer format) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2026-11-02 |
 
 al-Thurayya: the original data of the [al-Ṯurayyā Gazetteer Project](https://github.com/althurayya/althurayya.github.io)
-(M. Seydi, M. Romanov) is licensed under CC BY 4.0. Kima and the digital edition of Yāqūt's _Muʿjam al-Buldān_ have
-no public license. The MEHDIE extract is shared here so the experiments can be reproduced; contact the MEHDIE
-project for its terms of reuse.
+(M. Seydi, M. Romanov) is also licensed under CC BY 4.0.
 
 Because Trismegistos is CC BY-SA 4.0, the derived Pleiades-Trismegistos files are shared under CC BY-SA 4.0 as
 well. When you use the data, cite the sources above as well as this repository.

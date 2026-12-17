@@ -1,4 +1,5 @@
-# Contextual Enrichment for Cross-Lingual Toponym Entity Resolution
+# A Cross-Lingual Benchmark for Historical Toponym Entity Resolution
+
 
 Entity resolution of historical place names (toponyms) across gazetteers in different languages and scripts.
 The main question is which **type of information** (attribute category) helps entity matching most: the
@@ -133,5 +134,7 @@ about 63 GB per seed). Run every command from the repository root.
 
 The code is licensed under the [MIT License](LICENSE), except the files adapted from
 [megagonlabs/ditto](https://github.com/megagonlabs/ditto) in `entity_matching/methods/ditto/`, which keep their
-Apache 2.0 license. The datasets are derived from third-party gazetteers and keep the licenses of their sources;
-see [datasets/README.md](datasets/README.md#sources-and-licenses).
+Apache 2.0 license. The datasets, results, LLM answers, supplementary material and documentation are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The datasets are derived from third-party gazetteers,
+whose licenses also apply to the data taken from them; see
+[datasets/README.md](datasets/README.md#sources-and-licenses).
