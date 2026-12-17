@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
 type: software
-title: "A-Cross-Lingual-Benchmark-for-Historical-Toponym-Entity-Resolution (code, data and supplementary material)"
+title: "A Cross-Lingual Benchmark for Historical Toponym Entity Resolution (code, data and supplementary material)"
 abstract: >-
   Code, datasets, results and supplementary tables for a comparative study of which
   types of contextual information (name variants, absolute and relational geography,
