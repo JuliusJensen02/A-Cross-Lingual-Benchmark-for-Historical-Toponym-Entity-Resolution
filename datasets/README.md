@@ -46,6 +46,10 @@ MEHDIE golden links involve it.
 `id` is the record id the golden links refer to; it is used for linking and scoring only. Every other column is
 an attribute. Where several source columns are combined into one cell, the values are joined with ` | `.
 
+`02_minimized_datasets/MEHDIE/kima_by_src_id.tsv` is an additional Kima view with one row per original MEHDIE
+`src_id`. Its `id` is the `src_id`, and distinct non-empty values from records sharing that `src_id` are joined
+with ` | `. The regular `kima.tsv` remains unchanged and continues to use record IDs.
+
 | Column | Pleiades | Trismegistos | Kima, Yaqut, al-Thurayya | Wikidata |
 |---|---|---|---|---|
 | `title` | `title` | `title` (the Greek name) | `title` | `title` |

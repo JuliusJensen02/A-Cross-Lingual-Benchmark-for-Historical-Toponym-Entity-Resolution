@@ -3,7 +3,15 @@ import csv
 
 import pytest
 
-from dataset_preparation.minimize_datasets import OUTPUT_DIR, OUTPUT_FIELDS, SOURCES, combine, generate_file, transform
+from dataset_preparation.minimize_datasets import (
+    OUTPUT_DIR,
+    OUTPUT_FIELDS,
+    SOURCES,
+    combine,
+    generate_file,
+    generate_kima_by_src_id,
+    transform,
+)
 
 
 def test_mehdie_multi_values_use_the_minimized_separator():
@@ -143,6 +151,38 @@ def test_generate_file_rejects_an_empty_source(tmp_path):
 
     with pytest.raises(ValueError, match="no header"):
         generate_file("kima.tsv", source, tmp_path / "out")
+
+
+def test_generate_kima_by_src_id_merges_minimized_rows_using_original_ids(tmp_path):
+    original = tmp_path / "kima.csv"
+    original.write_text("id,src_id\n1,place-a\n2,place-a\n3,place-b\n", encoding="utf-8")
+    minimized = tmp_path / "kima.tsv"
+    with minimized.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=OUTPUT_FIELDS["kima.tsv"], delimiter="\t")
+        writer.writeheader()
+        writer.writerow({field: "" for field in OUTPUT_FIELDS["kima.tsv"]} | {
+            "id": "1", "title": "Name", "name_variants": "Name | Variant", "country": "AA",
+        })
+        writer.writerow({field: "" for field in OUTPUT_FIELDS["kima.tsv"]} | {
+            "id": "2", "title": "Alternate", "name_variants": "Variant | Other", "country": "AA | BB",
+        })
+        writer.writerow({field: "" for field in OUTPUT_FIELDS["kima.tsv"]} | {
+            "id": "3", "title": "Elsewhere",
+        })
+    output = tmp_path / "kima_by_src_id.tsv"
+
+    count = generate_kima_by_src_id(minimized, original, output)
+
+    with output.open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file, delimiter="\t"))
+    assert count == 2
+    assert list(rows[0]) == OUTPUT_FIELDS["kima.tsv"]
+    assert rows[0]["id"] == "place-a"
+    assert rows[0]["title"] == "Name | Alternate"
+    assert rows[0]["name_variants"] == "Name | Variant | Other"
+    assert rows[0]["country"] == "AA | BB"
+    assert rows[1]["id"] == "place-b"
+    assert rows[1]["title"] == "Elsewhere"
 
 
 @pytest.mark.parametrize("filename", list(SOURCES))

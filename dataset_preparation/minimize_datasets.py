@@ -177,6 +177,66 @@ def generate_file(filename, source_path, output_dir):
     return row_count
 
 
+def generate_kima_by_src_id(source_path, original_path, output_path):
+    """Write minimized Kima records grouped by their original MEHDIE src_id."""
+    src_id_by_record = {}
+    with original_path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source)
+        if reader.fieldnames is None or not {"id", "src_id"} <= set(reader.fieldnames):
+            raise ValueError(f"Original Kima CSV must contain id and src_id: {original_path}")
+        for row in reader:
+            if None in row:
+                raise ValueError(f"Malformed CSV row {reader.line_num} in {original_path}")
+            record_id = row["id"]
+            src_id = row["src_id"]
+            if not record_id or not src_id:
+                raise ValueError(f"Missing id or src_id in CSV row {reader.line_num} of {original_path}")
+            if record_id in src_id_by_record:
+                raise ValueError(f"Duplicate Kima record id {record_id} in {original_path}")
+            src_id_by_record[record_id] = src_id
+
+    grouped = {}
+    with source_path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source, delimiter="\t")
+        if reader.fieldnames is None:
+            raise ValueError(f"Source TSV has no header: {source_path}")
+        for row in reader:
+            if None in row:
+                raise ValueError(f"Malformed TSV row {reader.line_num} in {source_path}")
+            record_id = row["id"]
+            if record_id not in src_id_by_record:
+                raise ValueError(f"Kima record id {record_id} has no src_id in {original_path}")
+            src_id = src_id_by_record[record_id]
+            grouped.setdefault(src_id, []).append(row)
+
+    fields = OUTPUT_FIELDS["kima.tsv"]
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="") as output:
+        writer = csv.DictWriter(
+            output,
+            fieldnames=fields,
+            delimiter="\t",
+            lineterminator="\n",
+            extrasaction="raise",
+        )
+        writer.writeheader()
+        for src_id, rows in grouped.items():
+            result = {"id": src_id}
+            for field in fields:
+                if field == "id":
+                    continue
+                values = []
+                for row in rows:
+                    for value in (row.get(field) or "").split(VALUE_SEPARATOR):
+                        value = value.strip()
+                        if value and value not in values:
+                            values.append(value)
+                result[field] = VALUE_SEPARATOR.join(values)
+            writer.writerow(result)
+
+    return len(grouped)
+
+
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     for filename, (folder, source_path) in SOURCES.items():
@@ -184,6 +244,13 @@ def main():
             raise FileNotFoundError(f"Source TSV not found: {source_path}")
         row_count = generate_file(filename, source_path, OUTPUT_DIR / folder)
         print(f"Wrote {OUTPUT_DIR / folder / filename} ({row_count:,} rows)")
+
+    kima_count = generate_kima_by_src_id(
+        OUTPUT_DIR / "MEHDIE" / "kima.tsv",
+        ORIGINAL / "MEHDIE" / "kima.csv",
+        OUTPUT_DIR / "MEHDIE" / "kima_by_src_id.tsv",
+    )
+    print(f"Wrote {OUTPUT_DIR / 'MEHDIE' / 'kima_by_src_id.tsv'} ({kima_count:,} rows)")
 
 
 if __name__ == "__main__":
