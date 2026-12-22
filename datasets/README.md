@@ -25,6 +25,27 @@ lists every dataset and test set with its files.
 The golden links: `em/MEHDIE/em_propagated.csv`, `em/Pleades_Trismegistos/em.tsv` (`pleiades_id`,
 `trismegistos_id`) and `em/Wikidata-zh-ru/em.tsv` (`id_1`, `id_2`).
 
+`00_original_datasets/GeoNames-zh-ru/geonames_zh.tsv` contains 15,000 GeoNames populated-place features (feature
+class `P`, such as cities, towns, and villages) with Chinese-script alternate names inside the inclusive coordinate
+extent of `wikidata_ru.tsv`; 1,611 have Wikidata QIDs in the current extract. Features with Wikidata QIDs are
+retained first; remaining rows are a reproducible sample. Each row retains every GeoNames `wkdt` alternate name
+as `wikidata_ids` (`Q...` values joined with ` | `), along with every Chinese title in `title_zh`. Generate or
+refresh it with
+`python -m dataset_preparation.load_geonames`; the script downloads the official GeoNames dumps and removes the
+temporary downloads when finished. Use `--download-dir <path>` to keep/reuse the source ZIP files, or
+`--existing-extract <path>` to apply the cap to an existing extract without downloading them again. The Russian
+Wikidata source uses synthetic row IDs rather than Wikidata QIDs. `wikidata_ru_with_qids.tsv` is a separate copy
+with recovered `wikidata_id` values and a `wikidata_id_source` provenance column. The current file has QIDs for
+5,918 of 6,425 rows; the other 507 are left blank rather than assigned speculatively. IDs are recovered from
+Wikipedia sitelinks, unique exact Russian labels (coordinate-disambiguated when needed), or existing
+Chinese-Russian gold links. Generate it and the exact-QID match file
+`em/GeoNames-Wikidata-ru/geonames_wikidata_ru.tsv` with
+`python -m dataset_preparation.enrich_wikidata_ru_qids`. For a repeat run, pass
+`--reuse-qids-from datasets/00_original_datasets/Wikidata-zh-ru/wikidata_ru_with_qids.tsv` to reuse IDs after
+checking that the source records are unchanged. The current match file has 200 distinct GeoNames/Russian Wikidata
+pairs. It contains GeoNames IDs, Russian dataset IDs, and their shared QIDs; it does not infer links from similar
+names or nearby coordinates.
+
 Kima was uploaded to MEHDIE in 21 overlapping regional datasets, so one Kima place (`src_id`) can appear as up to 12
 records, while a reviewed link in the raw export `em/MEHDIE/em_internal.csv` points to only one of them.
 `dataset_preparation/propagate_kima_matches.py` decides each Kima place - Yaqut record pair by the `same_as` and
@@ -95,6 +116,7 @@ extracts were added to this repository.
 | Papyri linked to Trismegistos places (`trismegistos_texts.tsv`, `text_snippets`) | [papyri.info](https://papyri.info/) ([idp.data](https://github.com/papyri/idp.data): HGV, DDbDP, DCLP) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), attribution to the respective projects | 2026-11-02 |
 | Pleiades-Trismegistos golden links (`em/Pleades_Trismegistos/`) | Pleiades references and Trismegistos' Pleiades links (the `sources` column also notes where [PAThs](https://atlas.paths-erc.eu/) confirms a link; no link is based on PAThs alone) | as Pleiades and Trismegistos (CC BY 3.0, CC BY-SA 4.0) | 2026-11-03 |
 | Wikidata zh and ru, golden links (`Wikidata-zh-ru/`) | [Wikidata](https://www.wikidata.org/) | [CC0 1.0](https://www.wikidata.org/wiki/Wikidata:Licensing) | 2026-11-05 |
+| GeoNames Chinese names and Wikidata links (`GeoNames-zh-ru/`) | [GeoNames](https://www.geonames.org/), official [data dumps](https://download.geonames.org/export/dump/readme.txt) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | generated 2026-12-22 |
 | Kima, Yaqut, al-Thurayya, golden links (`MEHDIE/`) | Exported from the [MEHDIE](https://doi.org/10.5281/zenodo.8107495) database (World Historical Gazetteer format) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2026-11-02 |
 
 al-Thurayya: the original data of the [al-Ṯurayyā Gazetteer Project](https://github.com/althurayya/althurayya.github.io)
