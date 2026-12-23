@@ -3,11 +3,51 @@ import pytest
 
 from dataset_preparation.enrich_wikidata_ru_qids import (
     build_ground_truth,
+    fetch_wikipedia_sitelinks,
     reuse_qids,
     resolve_label_qid,
     transfer_qids_from_ground_truth,
     write_tsv,
 )
+
+
+def test_wikipedia_sitelinks_follow_only_wikidata_article_links(monkeypatch):
+    def fake_post_json(url, values, accept):
+        if values["action"] == "sitematrix":
+            return {
+                "sitematrix": {
+                    "0": {
+                        "site": [
+                            {"dbname": "zhwiki", "url": "https://zh.wikipedia.org"},
+                            {"dbname": "enwiki", "url": "https://en.wikipedia.org"},
+                            {"dbname": "commonswiki", "url": "https://commons.wikimedia.org"},
+                        ]
+                    }
+                }
+            }
+        return {
+            "entities": {
+                "Q1": {
+                    "sitelinks": {
+                        "zhwiki": {"title": "北京"},
+                        "enwiki": {"title": "Beijing"},
+                        "commonswiki": {"title": "Category:Beijing"},
+                    }
+                }
+            }
+        }
+
+    monkeypatch.setattr(
+        "dataset_preparation.enrich_wikidata_ru_qids._post_json",
+        fake_post_json,
+    )
+
+    assert fetch_wikipedia_sitelinks({"Q1"}) == {
+        "Q1": [
+            ("zh", "北京", "https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC"),
+            ("en", "Beijing", "https://en.wikipedia.org/wiki/Beijing"),
+        ]
+    }
 
 
 def test_label_resolution_requires_unique_item_or_nearby_coordinate():

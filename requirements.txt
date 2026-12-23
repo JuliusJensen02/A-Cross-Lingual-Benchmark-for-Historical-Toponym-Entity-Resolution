@@ -18,6 +18,7 @@ numpy
 pandas
 scikit-learn
 sentence-transformers   # LaBSE (pulls in torch)
+pypinyin                # Chinese title_ipa generation for GeoNames
 
 networkx                # scripts/create_train_validation_test_sets.py: entities from the ground truth links
 

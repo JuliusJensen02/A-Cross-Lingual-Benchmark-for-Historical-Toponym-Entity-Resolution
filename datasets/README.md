@@ -16,7 +16,7 @@ lists every dataset and test set with its files.
 | Folder | Contents | Written by |
 |---|---|---|
 | `00_original_datasets/` | the datasets as obtained, kept for transparency (see the READMEs there) | - |
-| `01_cleaned_datasets/` | MEHDIE flattened to one row per place; Pleiades and Trismegistos with the matching features | earlier scripts, no longer in the repository (see git history) |
+| `01_cleaned_datasets/` | MEHDIE flattened to one row per place; Pleiades and Trismegistos with the matching features; GeoNames with redundant ASCII names removed and directly linked Wikipedia descriptions | earlier scripts, no longer in the repository (see git history), plus `dataset_preparation/enrich_geonames_descriptions.py` |
 | `02_minimized_datasets/` | one TSV per dataset with only the attributes used for matching, under the same column names | `dataset_preparation/minimize_datasets.py` |
 | `em/` | the golden links (ground truth) of each test set | given |
 | `03_candidate_generation/` | the candidates of every pair of datasets: `{"candidates": {source id: [target ids, best first]}}` | `candidate_generation/main.py --export` |
@@ -46,6 +46,16 @@ checking that the source records are unchanged. The current match file has 200 d
 pairs. It contains GeoNames IDs, Russian dataset IDs, and their shared QIDs; it does not infer links from similar
 names or nearby coordinates.
 
+Generate the cleaned GeoNames file with
+`python -m dataset_preparation.enrich_geonames_descriptions`. The script reads only explicit GeoNames Wikipedia
+URLs and Wikipedia sitelinks belonging to the record's own `wikidata_ids`; it does not search by name or location.
+It prefers a standard Chinese, then other Chinese, English, or Russian article, followed by any other directly
+linked Wikipedia article. The cleaned file retains `wikipedia_urls`, `wikipedia_url`, `wikipedia_link_source`, and
+`description_language` as provenance. Newlines and repeated whitespace in the article lead are collapsed to spaces
+so each TSV description remains a single-line value. The minimized file includes the selected Wikipedia lead
+extract in `description` and omits records with no description; the cleaned file retains all 15,000 GeoNames
+records. Pass `--alternate-names-zip <path>` to reuse a downloaded GeoNames alternate-name archive.
+
 Kima was uploaded to MEHDIE in 21 overlapping regional datasets, so one Kima place (`src_id`) can appear as up to 12
 records, while a reviewed link in the raw export `em/MEHDIE/em_internal.csv` points to only one of them.
 `dataset_preparation/propagate_kima_matches.py` decides each Kima place - Yaqut record pair by the `same_as` and
@@ -67,20 +77,24 @@ MEHDIE golden links involve it.
 `id` is the record id the golden links refer to; it is used for linking and scoring only. Every other column is
 an attribute. Where several source columns are combined into one cell, the values are joined with ` | `.
 
+For GeoNames Chinese records, `ascii_name` is discarded. Chinese title Pinyin is written to `title_ipa`,
+`geoname_name` is deduplicated into `name_variants` alongside the Chinese names, and `description` contains a
+Wikipedia lead extract only when a direct Wikipedia link is available.
+
 `02_minimized_datasets/MEHDIE/kima_by_src_id.tsv` is an additional Kima view with one row per original MEHDIE
 `src_id`. Its `id` is the `src_id`, and distinct non-empty values from records sharing that `src_id` are joined
 with ` | `. The regular `kima.tsv` remains unchanged and continues to use record IDs.
 
-| Column | Pleiades | Trismegistos | Kima, Yaqut, al-Thurayya | Wikidata |
-|---|---|---|---|---|
-| `title` | `title` | `title` (the Greek name) | `title` | `title` |
-| `title_ipa` | `title_ipa` | `names_greek_ipa`, else `names_latin_ipa` | `title_ipa` | `title_ipa` |
-| `name_variants` | `names_by_language`, `names_romanized`, `names_greek`, `names_latin` | `name_standard`, `names_greek`, `names_latin`, `names_egyptian`, `names_coptic`, `modern_name` | `name_variants` | `variants`, `replaces`, `replaced_by` |
-| `lat`, `lon` | `lat`, `lon` | `lat`, `lon` | `lat`, `lon` | `lat`, `lon` |
-| `country` | (empty) | `country`, `region`, `nomos_code`, `provincia` | `ccodes`, `relation` | `country`, `admin_unit`, `part_of` |
-| `begin_date`, `end_date` | `year_from`, `year_to` | `begin_date`, `end_date` | `begin_date`, `end_date` | - |
-| `types` | `place_types` | `status` | `types` | - |
-| other | `details`, `description` | `text_snippets` | `description` | `wiki_title`, `capital`, `neighbours`, `population`, `inception`, `dissolved`, `instance_of_label`, `described_by`, `description` |
+| Column | Pleiades | Trismegistos | Kima, Yaqut, al-Thurayya | Wikidata | GeoNames |
+|---|---|---|---|---|---|
+| `title` | `title` | `title` (the Greek name) | `title` | `title` | `title` |
+| `title_ipa` | `title_ipa` | `names_greek_ipa`, else `names_latin_ipa` | `title_ipa` | `title_ipa` | tone-free Pinyin for the Chinese title |
+| `name_variants` | `names_by_language`, `names_romanized`, `names_greek`, `names_latin` | `name_standard`, `names_greek`, `names_latin`, `names_egyptian`, `names_coptic`, `modern_name` | `name_variants` | `variants`, `replaces`, `replaced_by` | `title_zh`, `name_variants`, and `geoname_name` |
+| `lat`, `lon` | `lat`, `lon` | `lat`, `lon` | `lat`, `lon` | `lat`, `lon` | `lat`, `lon` |
+| `country` | (empty) | `country`, `region`, `nomos_code`, `provincia` | `ccodes`, `relation` | `country`, `admin_unit`, `part_of` | `country_code` |
+| `begin_date`, `end_date` | `year_from`, `year_to` | `begin_date`, `end_date` | `begin_date`, `end_date` | - | - |
+| `types` | `place_types` | `status` | `types` | - | `feature_class`, `feature_code` |
+| other | `details`, `description` | `text_snippets` | `description` | `wiki_title`, `capital`, `neighbours`, `population`, `inception`, `dissolved`, `instance_of_label`, `described_by`, `description` | `population`, `description` |
 
 ## Attribute categories
 
@@ -116,7 +130,7 @@ extracts were added to this repository.
 | Papyri linked to Trismegistos places (`trismegistos_texts.tsv`, `text_snippets`) | [papyri.info](https://papyri.info/) ([idp.data](https://github.com/papyri/idp.data): HGV, DDbDP, DCLP) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), attribution to the respective projects | 2026-11-02 |
 | Pleiades-Trismegistos golden links (`em/Pleades_Trismegistos/`) | Pleiades references and Trismegistos' Pleiades links (the `sources` column also notes where [PAThs](https://atlas.paths-erc.eu/) confirms a link; no link is based on PAThs alone) | as Pleiades and Trismegistos (CC BY 3.0, CC BY-SA 4.0) | 2026-11-03 |
 | Wikidata zh and ru, golden links (`Wikidata-zh-ru/`) | [Wikidata](https://www.wikidata.org/) | [CC0 1.0](https://www.wikidata.org/wiki/Wikidata:Licensing) | 2026-11-05 |
-| GeoNames Chinese names and Wikidata links (`GeoNames-zh-ru/`) | [GeoNames](https://www.geonames.org/), official [data dumps](https://download.geonames.org/export/dump/readme.txt) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | generated 2026-12-22 |
+| GeoNames Chinese names and Wikidata links (`GeoNames-zh-ru/`) | [GeoNames](https://www.geonames.org/) data and directly linked Wikipedia article extracts; official [GeoNames dumps](https://download.geonames.org/export/dump/readme.txt) | GeoNames: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); Wikipedia text: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | generated 2026-12-22 |
 | Kima, Yaqut, al-Thurayya, golden links (`MEHDIE/`) | Exported from the [MEHDIE](https://doi.org/10.5281/zenodo.8107495) database (World Historical Gazetteer format) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2026-11-02 |
 
 al-Thurayya: the original data of the [al-Ṯurayyā Gazetteer Project](https://github.com/althurayya/althurayya.github.io)

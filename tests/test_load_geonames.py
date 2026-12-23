@@ -40,6 +40,8 @@ def test_extracts_chinese_titles_and_all_wikidata_ids_inside_bounds():
                 _alternate_name("1", "zh-Latn", "Shili", "1"),
                 _alternate_name("1", "wkdt", "Q123"),
                 _alternate_name("1", "wkdt", "Q456"),
+                _alternate_name("1", "link", "https://en.wikipedia.org/wiki/Example"),
+                _alternate_name("1", "link", "https://example.com/wiki/Example"),
                 _alternate_name("1", "en", "Example"),
                 _alternate_name("2", "zh", "外部"),
                 _alternate_name("2", "wkdt", "Q789"),
@@ -57,6 +59,7 @@ def test_extracts_chinese_titles_and_all_wikidata_ids_inside_bounds():
     assert result[0]["title_zh"] == "示例 | 例子"
     assert result[0]["name_variants"] == "例子"
     assert result[0]["wikidata_ids"] == "Q123 | Q456"
+    assert result[0]["wikipedia_urls"] == "https://en.wikipedia.org/wiki/Example"
 
 
 def test_keeps_chinese_named_features_without_wikidata_link():

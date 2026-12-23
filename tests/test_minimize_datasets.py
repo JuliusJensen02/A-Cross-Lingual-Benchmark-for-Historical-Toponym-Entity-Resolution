@@ -7,6 +7,7 @@ from dataset_preparation.minimize_datasets import (
     OUTPUT_DIR,
     OUTPUT_FIELDS,
     SOURCES,
+    clean_geonames,
     combine,
     generate_file,
     generate_kima_by_src_id,
@@ -105,6 +106,53 @@ def test_wikidata_row_combines_variants_and_country():
     assert result["capital"] == ""  # a column the source row does not have
 
 
+def test_geonames_row_uses_the_matching_schema_and_combines_geoname_name():
+    row = {
+        "id": "1135689",
+        "title": "昆都士",
+        "title_ipa": "kandushi",
+        "name_variants": "Kunduz",
+        "geoname_name": "Kunduz",
+        "lat": "36.72895",
+        "lon": "68.857",
+        "country_code": "AF",
+        "population": "161902",
+        "feature_class": "P",
+        "feature_code": "PPLA",
+        "wikidata_ids": "Q108155",
+        "description": "A place\n\t summary.\r\n",
+    }
+
+    result = transform("geonames_zh.tsv", row)
+
+    assert set(result) == set(OUTPUT_FIELDS["geonames_zh.tsv"])
+    assert result["title"] == "昆都士"
+    assert result["title_ipa"] == "kandushi"
+    assert result["name_variants"] == "Kunduz"
+    assert result["country"] == "AF"
+    assert result["types"] == "P | PPLA"
+    assert result["description"] == "A place summary."
+    assert "wikidata_ids" not in result
+
+
+def test_clean_geonames_drops_ascii_name_and_adds_ipa(tmp_path):
+    source = tmp_path / "geonames_zh.tsv"
+    source.write_text(
+        "id\ttitle\ttitle_zh\tname_variants\tgeoname_name\tascii_name\tlat\tlon\t"
+        "feature_class\tfeature_code\tcountry_code\tpopulation\twikidata_ids\n"
+        "1135689\t昆都士\t昆都士\t\tKunduz\tKunduz\t36.72895\t68.857\tP\tPPLA\tAF\t161902\tQ108155\n",
+        encoding="utf-8",
+    )
+    output = tmp_path / "cleaned" / "geonames_zh.tsv"
+
+    assert clean_geonames(source, output) == 1
+    with output.open(encoding="utf-8", newline="") as file:
+        row = next(csv.DictReader(file, delimiter="\t"))
+    assert "ascii_name" not in row
+    assert row["title_ipa"] == "kundoushi"
+    assert "Kunduz" in row["name_variants"]
+
+
 @pytest.mark.parametrize("filename", list(OUTPUT_FIELDS))
 def test_every_file_gets_exactly_its_output_fields_even_from_an_empty_row(filename):
     assert set(transform(filename, {})) == set(OUTPUT_FIELDS[filename])
@@ -135,6 +183,25 @@ def test_generate_file_writes_a_tsv_with_the_output_header(tmp_path):
     assert rows[0]["name_variants"] == "Halab | Aleppo"
     expected = {field: "" for field in OUTPUT_FIELDS["kima.tsv"]} | {"id": "2", "title": "עכו", "title_ipa": "ako"}
     assert rows[1] == expected
+
+
+def test_minimized_geonames_omits_records_without_descriptions(tmp_path):
+    source = tmp_path / "geonames_source.tsv"
+    source.write_text(
+        "id\ttitle\ttitle_ipa\tname_variants\tlat\tlon\tcountry_code\tpopulation\t"
+        "feature_class\tfeature_code\tdescription\n"
+        "1\tPlace one\t\t\t1\t2\tCN\t10\tP\tPPL\t\n"
+        "2\tPlace two\t\t\t3\t4\tCN\t20\tP\tPPLC\tA directly linked summary.\n",
+        encoding="utf-8",
+    )
+
+    count = generate_file("geonames_zh.tsv", source, tmp_path / "out")
+
+    with (tmp_path / "out" / "geonames_zh.tsv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file, delimiter="\t"))
+    assert count == len(rows) == 1
+    assert rows[0]["id"] == "2"
+    assert rows[0]["description"] == "A directly linked summary."
 
 
 def test_generate_file_rejects_a_row_with_too_many_cells(tmp_path):

@@ -24,6 +24,7 @@ GROUND_TRUTH = ROOT / "datasets" / "em" / "GeoNames-Wikidata-ru" / "geonames_wik
 WIKIPEDIA_API = "https://ru.wikipedia.org/w/api.php"
 CHINESE_WIKIPEDIA_API = "https://zh.wikipedia.org/w/api.php"
 WIKIDATA_SPARQL = "https://query.wikidata.org/sparql"
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 USER_AGENT = (
     "HistoricToponymEntityResolution/1.0 "
     "(https://github.com/JuliusJensen02/Contextual-Enrichment-for-Cross-Lingual-Toponym-Entity-Resolution)"
@@ -57,6 +58,61 @@ def _post_json(url: str, values: dict[str, str], accept: str) -> dict:
                 raise
             time.sleep(2**attempt)
     raise RuntimeError(f"Unable to retrieve JSON from {url}")
+
+
+def fetch_wikipedia_sitelinks(qids: set[str]) -> dict[str, list[tuple[str, str, str]]]:
+    """Return exact Wikipedia sitelinks as (language, title, URL) for Wikidata QIDs."""
+    matrix = _post_json(
+        WIKIDATA_API,
+        {"action": "sitematrix", "format": "json"},
+        "application/json",
+    )
+    site_urls = {}
+    for group in matrix["sitematrix"].values():
+        if not isinstance(group, dict):
+            continue
+        for site in group.get("site", []):
+            site_id = site.get("dbname", "")
+            site_url = site.get("url", "").rstrip("/")
+            host = urllib.parse.urlsplit(site_url).hostname or ""
+            if site_id and site_url and (
+                host == "wikipedia.org" or host.endswith(".wikipedia.org")
+            ):
+                site_urls[site_id] = site_url
+
+    result = defaultdict(list)
+    ordered_qids = sorted(qids)
+    for start in range(0, len(ordered_qids), API_BATCH_SIZE):
+        batch = ordered_qids[start : start + API_BATCH_SIZE]
+        data = _post_json(
+            WIKIDATA_API,
+            {
+                "action": "wbgetentities",
+                "ids": "|".join(batch),
+                "props": "sitelinks",
+                "format": "json",
+            },
+            "application/json",
+        )
+        if "error" in data:
+            raise RuntimeError(f"Wikidata API error: {data['error']}")
+        for qid, entity in data.get("entities", {}).items():
+            for site_id, sitelink in entity.get("sitelinks", {}).items():
+                site_url = site_urls.get(site_id)
+                if not site_url:
+                    continue
+                title = sitelink.get("title", "")
+                language = site_id[:-4] if site_id.endswith("wiki") else ""
+                if title and language:
+                    page = urllib.parse.quote(
+                        title.replace(" ", "_"),
+                        safe="()'_,.-~!$&*+=:@",
+                    )
+                    result[qid].append(
+                        (language, title, f"{site_url}/wiki/{page}")
+                    )
+        time.sleep(0.1)
+    return result
 
 
 def fetch_sitelink_qids(titles: set[str], api_url: str = WIKIPEDIA_API) -> dict[str, str]:

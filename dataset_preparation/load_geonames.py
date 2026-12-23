@@ -15,6 +15,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 from typing import TextIO
+from urllib.parse import urlsplit
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
@@ -40,6 +41,7 @@ OUTPUT_FIELDS = (
     "country_code",
     "population",
     "wikidata_ids",
+    "wikipedia_urls",
 )
 
 
@@ -115,6 +117,7 @@ def extract_geonames(
     chinese_names = defaultdict(list)
     preferred_names = defaultdict(set)
     wikidata_ids = defaultdict(list)
+    wikipedia_urls = defaultdict(list)
     for row in csv.reader(alternate_names, delimiter="\t"):
         if len(row) != 10:
             raise ValueError(f"Expected 10 GeoNames alternate-name columns, got {len(row)}")
@@ -124,6 +127,9 @@ def extract_geonames(
         if language.casefold() == "wkdt":
             if name and name not in wikidata_ids[geoname_id]:
                 wikidata_ids[geoname_id].append(name)
+        elif language.casefold() == "link" and _is_wikipedia_url(name):
+            if name not in wikipedia_urls[geoname_id]:
+                wikipedia_urls[geoname_id].append(name)
         elif (
             (language.casefold() == "zh" or language.casefold().startswith("zh-"))
             and name
@@ -152,11 +158,22 @@ def extract_geonames(
                 "title_zh": VALUE_SEPARATOR.join(ordered_names),
                 "name_variants": VALUE_SEPARATOR.join(name for name in ordered_names if name != title),
                 "wikidata_ids": VALUE_SEPARATOR.join(identifiers),
+                "wikipedia_urls": VALUE_SEPARATOR.join(wikipedia_urls[geoname_id]),
             }
         )
         rows_written += 1
         linked_rows += bool(identifiers)
     return rows_written, linked_rows
+
+
+def _is_wikipedia_url(value: str) -> bool:
+    parts = urlsplit(value)
+    host = (parts.hostname or "").casefold()
+    return (
+        parts.scheme in {"http", "https"}
+        and host.endswith(".wikipedia.org")
+        and parts.path.startswith("/wiki/")
+    )
 
 
 def limit_existing_dataset(source: Path, output: Path, limit: int = DEFAULT_LIMIT) -> tuple[int, int]:

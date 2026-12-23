@@ -6,7 +6,7 @@ import pandas as pd
 from .candidates import CandidateSet, candidates_path
 from .dataset import Dataset
 from .ground_truth import read_links
-from .names import TestSetName
+from .names import DatasetName, TestSetName
 from .record import Record
 from .testset import TestSet
 
@@ -36,6 +36,11 @@ class TestSetLoader:
             datasets.append(Dataset(dataset_name, (Record.from_row(dataset_name, row) for row in rows)))
         links = read_links(name, _read(self.root / "em" / name.ground_truth))
         return TestSet(name, datasets, links)
+
+    def load_dataset(self, name: DatasetName) -> Dataset:
+        """Load one minimized standalone dataset without a test-set split or ground truth."""
+        rows = _read(self.root / "02_minimized_datasets" / name.folder / name.file)
+        return Dataset(name, (Record.from_row(name, row) for row in rows))
 
     def load_candidates(self, name: TestSetName) -> list[CandidateSet]:
         test_set = self.load(name)

@@ -16,6 +16,7 @@ class DatasetName(Enum):
 
     WIKIDATA_ZH = ("Wikidata-zh-ru", "wikidata_zh.tsv", "Wikidata_zh")
     WIKIDATA_RU = ("Wikidata-zh-ru", "wikidata_ru.tsv", "Wikidata_ru")
+    GEONAMES_ZH = ("GeoNames-zh-ru", "geonames_zh.tsv", "GeoNames_zh")
 
     def __init__(self, folder, file, label):
         self.folder = folder

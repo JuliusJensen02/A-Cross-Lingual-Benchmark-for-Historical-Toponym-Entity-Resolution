@@ -44,6 +44,12 @@ DATASET_CATEGORIES = {
     DatasetName.TRISMEGISTOS: {**_BASE_CATEGORIES, "description": ["text_snippets"]},
     DatasetName.WIKIDATA_RU:  _WIKI_CATEGORIES,
     DatasetName.WIKIDATA_ZH:  _WIKI_CATEGORIES,
+    DatasetName.GEONAMES_ZH: {
+        **_BASE_CATEGORIES,
+        "relational_geography": ["country", "population"],
+        "classification": ["types"],
+        "description": ["description"],
+    },
 }
 CATEGORIES = list(_WIKI_CATEGORIES)
 

@@ -3,12 +3,18 @@ attributes used for matching, under the same column names in every dataset.
 
     python -m dataset_preparation.minimize_datasets
 
-Reads datasets/01_cleaned_datasets/ (MEHDIE, Pleiades, Trismegistos) and datasets/00_original_datasets/ (Wikidata).
+Reads cleaned gazetteers and original Wikidata files from datasets/.
 """
 
 import csv
 import sys
 from pathlib import Path
+
+try:
+    from pypinyin import Style, lazy_pinyin
+except ImportError:
+    lazy_pinyin = None
+    Style = None
 
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -30,6 +36,7 @@ SOURCES = {
     "thurayya.tsv": ("MEHDIE", CLEANED / "MEHDIE" / "thurayya.tsv"),
     "wikidata_ru.tsv": ("Wikidata-zh-ru", ORIGINAL / "Wikidata-zh-ru" / "wikidata_ru.tsv"),
     "wikidata_zh.tsv": ("Wikidata-zh-ru", ORIGINAL / "Wikidata-zh-ru" / "wikidata_zh.tsv"),
+    "geonames_zh.tsv": ("GeoNames-zh-ru", CLEANED / "GeoNames-zh-ru" / "geonames_zh.tsv"),
 }
 
 MEHDIE_FILES = ("yaqut.tsv", "kima.tsv", "thurayya.tsv")
@@ -49,6 +56,7 @@ OUTPUT_FIELDS = {
     "thurayya.tsv": _MEHDIE_FIELDS,
     "wikidata_ru.tsv": _WIKIDATA_FIELDS,
     "wikidata_zh.tsv": _WIKIDATA_FIELDS,
+    "geonames_zh.tsv": _SHARED_FIELDS + ["population", "types", "description"],
 }
 
 MEHDIE_MULTI_VALUE_FIELDS = (
@@ -60,6 +68,27 @@ MEHDIE_MULTI_VALUE_FIELDS = (
     "description",
 )
 
+CLEANED_GEONAMES_FIELDS = [
+    "id",
+    "title",
+    "title_ipa",
+    "title_zh",
+    "name_variants",
+    "geoname_name",
+    "lat",
+    "lon",
+    "feature_class",
+    "feature_code",
+    "country_code",
+    "population",
+    "wikidata_ids",
+    "wikipedia_urls",
+    "wikipedia_url",
+    "wikipedia_link_source",
+    "description_language",
+    "description",
+]
+
 
 def combine(row, fields):
     """Join non-empty source values, omitting exact duplicates."""
@@ -69,6 +98,94 @@ def combine(row, fields):
         if value and value not in values:
             values.append(value)
     return VALUE_SEPARATOR.join(values)
+
+
+def normalize_description(value):
+    """Keep descriptions on one line while preserving all text and word boundaries."""
+    return " ".join((value or "").split())
+
+
+def title_ipa_for_chinese(title):
+    """Return a tone-free Pinyin-style phonetic spelling for a Chinese title."""
+    title = (title or "").strip()
+    if not title:
+        return ""
+    if lazy_pinyin is None:
+        raise ImportError(
+            "pypinyin is required to clean Chinese GeoNames; install it with "
+            "`python -m pip install pypinyin`"
+        )
+    return "".join(lazy_pinyin(title, style=Style.NORMAL)).strip()
+
+
+def split_values(value):
+    """Split a minimized value cell and preserve distinct non-empty values."""
+    values = []
+    for separator in ("|", ";", ","):
+        value = value.replace(separator, "\n")
+    for item in value.splitlines():
+        item = item.strip()
+        if item and item not in values:
+            values.append(item)
+    return values
+
+
+def clean_geonames(source_path, output_path):
+    """Write the cleaned GeoNames TSV and remove the redundant ASCII name column."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with source_path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source, delimiter="\t")
+        if reader.fieldnames is None:
+            raise ValueError(f"Source TSV has no header: {source_path}")
+        with output_path.open("w", encoding="utf-8", newline="") as output:
+            writer = csv.DictWriter(
+                output,
+                fieldnames=CLEANED_GEONAMES_FIELDS,
+                delimiter="\t",
+                lineterminator="\n",
+                extrasaction="raise",
+            )
+            writer.writeheader()
+            row_count = 0
+            for row in reader:
+                if None in row:
+                    raise ValueError(
+                        f"Malformed TSV row {reader.line_num} in {source_path}"
+                    )
+                title = (row.get("title") or "").strip()
+                name_values = []
+                for value in (
+                    row.get("title_zh", ""),
+                    row.get("name_variants", ""),
+                    row.get("geoname_name", ""),
+                ):
+                    for name in split_values(value):
+                        if name != title and name not in name_values:
+                            name_values.append(name)
+                writer.writerow(
+                    {
+                        "id": row.get("id", ""),
+                        "title": title,
+                        "title_ipa": title_ipa_for_chinese(title),
+                        "title_zh": row.get("title_zh", ""),
+                        "name_variants": VALUE_SEPARATOR.join(name_values),
+                        "geoname_name": row.get("geoname_name", ""),
+                        "lat": row.get("lat", ""),
+                        "lon": row.get("lon", ""),
+                        "feature_class": row.get("feature_class", ""),
+                        "feature_code": row.get("feature_code", ""),
+                        "country_code": row.get("country_code", ""),
+                        "population": row.get("population", ""),
+                        "wikidata_ids": row.get("wikidata_ids", ""),
+                        "wikipedia_urls": row.get("wikipedia_urls", ""),
+                        "wikipedia_url": row.get("wikipedia_url", ""),
+                        "wikipedia_link_source": row.get("wikipedia_link_source", ""),
+                        "description_language": row.get("description_language", ""),
+                        "description": row.get("description", ""),
+                    }
+                )
+                row_count += 1
+    return row_count
 
 
 def transform(filename, row):
@@ -127,6 +244,14 @@ def transform(filename, row):
         )
         for field in MEHDIE_MULTI_VALUE_FIELDS:
             result[field] = result[field].replace("; ", VALUE_SEPARATOR)
+    elif filename == "geonames_zh.tsv":
+        result.update(
+            name_variants=row.get("name_variants", ""),
+            country=row.get("country_code", ""),
+            population=row.get("population", ""),
+            types=combine(row, ["feature_class", "feature_code"]),
+            description=normalize_description(row.get("description", "")),
+        )
     else:
         result.update(
             id=row.get("id", ""),
@@ -171,6 +296,8 @@ def generate_file(filename, source_path, output_dir):
                     raise ValueError(
                         f"Malformed TSV row {reader.line_num} in {source_path}"
                     )
+                if filename == "geonames_zh.tsv" and not row.get("description", "").strip():
+                    continue
                 writer.writerow(transform(filename, row))
                 row_count += 1
 
