@@ -2,19 +2,27 @@
 
   python -m candidate_generation.main --experiments-geo                            # every test set
   python -m candidate_generation.main --experiments-string --testset pleiades-tm   # one test set
+  python -m candidate_generation.main --export --testset geonames-ru               # GeoNames zh to Wikidata ru
   python -m candidate_generation.main --experiments-string --workers 4             # 4 processes
   python -m candidate_generation.main --experiments-string --mode title            # only the titles
 
+Run every GeoNames-zh-ru experiment without replacing the other result CSVs:
+
+  python -m candidate_generation.main --experiments-geo --testset geonames-ru --results-dir candidate_generation/results/geonames-ru
+  python -m candidate_generation.main --experiments-string --testset geonames-ru --mode both --workers 1 --results-dir candidate_generation/results/geonames-ru
+  python -m candidate_generation.main --experiments-string --testset geonames-ru --mode title --workers 1 --results-dir candidate_generation/results/geonames-ru
+  python -m candidate_generation.main --experiments-string --testset geonames-ru --mode phonetic --workers 1 --results-dir candidate_generation/results/geonames-ru
+
 --experiments-geo: the geo filter alone with every threshold in GEO_THRESHOLDS. Prints PC / PQ / RR
-of every threshold and writes them to candidate_generation/results/geo_experiments.csv. Run this
-first: it decides GEO_THRESHOLD, the threshold the string experiments start from.
+of every threshold and writes them to <results-dir>/geo_experiments.csv. Run this first: it decides
+GEO_THRESHOLD, the threshold the string experiments start from.
 
 --experiments-string: the geo filter with GEO_THRESHOLD, then the string filter with every method
 in METHODS, every combination of a setting for the title and a setting for the phonetic title,
-and every top k in TOP_K (results/string_experiments.csv). The combinations run in --workers
+and every top k in TOP_K (<results-dir>/string_experiments.csv). The combinations run in --workers
 processes at the same time (default 8). With --mode title or --mode phonetic the string filter
 compares only the titles or only the phonetic titles, with every setting of every method
-(results/string_experiments_title.csv, results/string_experiments_phonetic.csv).
+(<results-dir>/string_experiments_title.csv, <results-dir>/string_experiments_phonetic.csv).
 
 --export: the geo filter with GEO_THRESHOLD, then the string filter with the method, settings and
 top k in EXPORT. Writes the candidates as JSON to datasets/03_candidate_generation/, where
@@ -55,12 +63,14 @@ EXPORT = {
     "mehdie": (TfidfKNN, {"k": 5}, {"k": 5}, 10),
     "pleiades-tm": (TfidfKNN, {"k": 5}, {"k": 5}, 10),
     "zh-ru": (LMKNNSearch, {"k": 5}, {"k": 5}, 10),
+    "geonames-ru": (LMKNNSearch, {"k": 5}, {"k": 5}, 10),
 }
 
 TESTSETS = {
     "mehdie": TestSetName.MEHDIE,
     "pleiades-tm": TestSetName.PLEIADES_TRISMEGISTOS,
     "zh-ru": TestSetName.WIKIDATA_ZH_RU,
+    "geonames-ru": TestSetName.GEONAMES_WIKIDATA_RU,
 }
 
 GEO_RESULTS = Path(__file__).resolve().parent / "results" / "geo_experiments.csv"
@@ -103,10 +113,11 @@ def settings_text(settings: dict) -> str:
     return ", ".join(f"{key}={value}" for key, value in settings.items())
 
 
-def run_geo_experiments(testsets: list[str]):
+def run_geo_experiments(testsets: list[str], results_dir: Path = RESULTS_DIR):
     """The geo filter with every threshold in GEO_THRESHOLDS, on every test set."""
-    GEO_RESULTS.parent.mkdir(parents=True, exist_ok=True)
-    with GEO_RESULTS.open("w", encoding="utf8", newline="") as file:
+    path = results_dir / GEO_RESULTS.name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=GEO_COLUMNS)
         writer.writeheader()
         for name in testsets:
@@ -121,7 +132,7 @@ def run_geo_experiments(testsets: list[str]):
                 file.flush()
                 print(f"{name:12s} {max_km:>4} km  PC {row['PC']:.3f}  PQ {row['PQ']:.6f}  RR {row['RR']:.5f}  "
                       f"|C| {row['candidates']:>11,d}", flush=True)
-    print(f"\nsaved {GEO_RESULTS}")
+    print(f"\nsaved {path}")
 
 
 _geo_candidates = {}  # per process: test set name -> its candidates within GEO_THRESHOLD
@@ -161,11 +172,11 @@ def string_jobs(name: str, mode: str) -> list[tuple]:
     return jobs
 
 
-def run_string_experiments(testsets: list[str], workers: int, mode: str):
+def run_string_experiments(testsets: list[str], workers: int, mode: str, results_dir: Path = RESULTS_DIR):
     """The geo filter with GEO_THRESHOLD, then the string filter in the given mode with every
     method, every setting and every top k, on every test set. The combinations run in `workers`
     processes at the same time, one test set after the other."""
-    path = STRING_RESULTS[mode]
+    path = results_dir / STRING_RESULTS[mode].name
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=STRING_COLUMNS)
@@ -214,11 +225,13 @@ if __name__ == "__main__":
                     help="--experiments-string: compare the titles, the phonetic titles or both (default)")
     ap.add_argument("--workers", type=int, default=8,
                     help="processes for --experiments-string (each holds a copy of the test set: ~2 GB for MEHDIE)")
+    ap.add_argument("--results-dir", type=Path, default=RESULTS_DIR,
+                    help=f"directory for experiment CSVs (default: {RESULTS_DIR})")
     args = ap.parse_args()
     if args.experiments_geo:
-        run_geo_experiments(args.testset)
+        run_geo_experiments(args.testset, args.results_dir)
     elif args.experiments_string:
-        run_string_experiments(args.testset, args.workers, args.mode)
+        run_string_experiments(args.testset, args.workers, args.mode, args.results_dir)
     elif args.export:
         run_export(args.testset)
     else:

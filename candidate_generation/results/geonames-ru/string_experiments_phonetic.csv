@@ -1,0 +1,41 @@
+testset,max_km,mode,method,title_settings,phonetic_settings,top_k,candidates,links_found,links,PC,PQ,RR
+geonames-ru,100,phonetic,QGrams,,"q=3, t=0.4",1,75,50,200,0.25,0.666667,0.999992
+geonames-ru,100,phonetic,QGrams,,"q=3, t=0.4",3,87,53,200,0.265,0.609195,0.999991
+geonames-ru,100,phonetic,QGrams,,"q=3, t=0.4",5,90,53,200,0.265,0.588889,0.999991
+geonames-ru,100,phonetic,QGrams,,"q=3, t=0.4",10,90,53,200,0.265,0.588889,0.999991
+geonames-ru,100,phonetic,QGrams,,"q=3, t=0.6",1,27,24,200,0.12,0.888889,0.999997
+geonames-ru,100,phonetic,QGrams,,"q=3, t=0.6",3,29,24,200,0.12,0.827586,0.999997
+geonames-ru,100,phonetic,QGrams,,"q=3, t=0.6",5,29,24,200,0.12,0.827586,0.999997
+geonames-ru,100,phonetic,QGrams,,"q=3, t=0.6",10,29,24,200,0.12,0.827586,0.999997
+geonames-ru,100,phonetic,PassJoin,,tau=1,1,67,42,200,0.21,0.626866,0.999993
+geonames-ru,100,phonetic,PassJoin,,tau=1,3,76,42,200,0.21,0.552632,0.999992
+geonames-ru,100,phonetic,PassJoin,,tau=1,5,76,42,200,0.21,0.552632,0.999992
+geonames-ru,100,phonetic,PassJoin,,tau=1,10,76,42,200,0.21,0.552632,0.999992
+geonames-ru,100,phonetic,PassJoin,,tau=2,1,475,88,200,0.44,0.185263,0.999951
+geonames-ru,100,phonetic,PassJoin,,tau=2,3,833,92,200,0.46,0.110444,0.999913
+geonames-ru,100,phonetic,PassJoin,,tau=2,5,905,92,200,0.46,0.101657,0.999906
+geonames-ru,100,phonetic,PassJoin,,tau=2,10,947,92,200,0.46,0.097149,0.999902
+geonames-ru,100,phonetic,MinHashLSH,,"n=2, threshold=0.2",1,980,113,200,0.565,0.115306,0.999898
+geonames-ru,100,phonetic,MinHashLSH,,"n=2, threshold=0.2",3,2312,126,200,0.63,0.054498,0.99976
+geonames-ru,100,phonetic,MinHashLSH,,"n=2, threshold=0.2",5,3240,129,200,0.645,0.039815,0.999663
+geonames-ru,100,phonetic,MinHashLSH,,"n=2, threshold=0.2",10,4863,129,200,0.645,0.026527,0.999494
+geonames-ru,100,phonetic,MinHashLSH,,"n=2, threshold=0.3",1,441,85,200,0.425,0.192744,0.999954
+geonames-ru,100,phonetic,MinHashLSH,,"n=2, threshold=0.3",3,736,89,200,0.445,0.120924,0.999923
+geonames-ru,100,phonetic,MinHashLSH,,"n=2, threshold=0.3",5,844,89,200,0.445,0.10545,0.999912
+geonames-ru,100,phonetic,MinHashLSH,,"n=2, threshold=0.3",10,919,89,200,0.445,0.096844,0.999904
+geonames-ru,100,phonetic,TfidfKNN,,k=3,1,1488,132,200,0.66,0.08871,0.999845
+geonames-ru,100,phonetic,TfidfKNN,,k=3,3,4405,152,200,0.76,0.034506,0.999542
+geonames-ru,100,phonetic,TfidfKNN,,k=3,5,4405,152,200,0.76,0.034506,0.999542
+geonames-ru,100,phonetic,TfidfKNN,,k=3,10,4405,152,200,0.76,0.034506,0.999542
+geonames-ru,100,phonetic,TfidfKNN,,k=5,1,1488,132,200,0.66,0.08871,0.999845
+geonames-ru,100,phonetic,TfidfKNN,,k=5,3,4405,152,200,0.76,0.034506,0.999542
+geonames-ru,100,phonetic,TfidfKNN,,k=5,5,7187,157,200,0.785,0.021845,0.999253
+geonames-ru,100,phonetic,TfidfKNN,,k=5,10,7187,157,200,0.785,0.021845,0.999253
+geonames-ru,100,phonetic,LMKNNSearch,,k=3,1,1497,121,200,0.605,0.080828,0.999844
+geonames-ru,100,phonetic,LMKNNSearch,,k=3,3,4491,149,200,0.745,0.033177,0.999533
+geonames-ru,100,phonetic,LMKNNSearch,,k=3,5,4491,149,200,0.745,0.033177,0.999533
+geonames-ru,100,phonetic,LMKNNSearch,,k=3,10,4491,149,200,0.745,0.033177,0.999533
+geonames-ru,100,phonetic,LMKNNSearch,,k=5,1,1497,121,200,0.605,0.080828,0.999844
+geonames-ru,100,phonetic,LMKNNSearch,,k=5,3,4491,149,200,0.745,0.033177,0.999533
+geonames-ru,100,phonetic,LMKNNSearch,,k=5,5,7485,161,200,0.805,0.02151,0.999222
+geonames-ru,100,phonetic,LMKNNSearch,,k=5,10,7485,161,200,0.805,0.02151,0.999222

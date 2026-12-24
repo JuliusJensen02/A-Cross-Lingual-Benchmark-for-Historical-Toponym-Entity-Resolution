@@ -104,9 +104,12 @@ def test_mehdie_ground_truth_only_counts_same_as_rows_as_links():
 def test_ground_truth_files_with_only_matches():
     pleiades = read_links(TestSetName.PLEIADES_TRISMEGISTOS, [{"pleiades_id": "100", "trismegistos_id": "7"}])
     wikidata = read_links(TestSetName.WIKIDATA_ZH_RU, [{"id_1": "Q1", "id_2": "Q2"}])
+    geonames = read_links(TestSetName.GEONAMES_WIKIDATA_RU,
+                          [{"geonames_id": "123", "wikidata_ru_id": "ru456"}])
 
     assert pleiades == {((DatasetName.PLEIADES, "100"), (DatasetName.TRISMEGISTOS, "7"))}
     assert wikidata == {((DatasetName.WIKIDATA_ZH, "Q1"), (DatasetName.WIKIDATA_RU, "Q2"))}
+    assert geonames == {((DatasetName.GEONAMES_ZH, "123"), (DatasetName.WIKIDATA_RU, "ru456"))}
 
 
 # ============================================================================ TestSet
@@ -192,6 +195,26 @@ def test_loader_reads_strings_only_and_keeps_empty_cells_empty(tmp_path):
     assert test_set.links_between(DatasetName.WIKIDATA_ZH, DatasetName.WIKIDATA_RU) == {("007", "007")}
 
 
+def test_loader_loads_geonames_to_wikidata_ru_testset(tmp_path):
+    header = "id\ttitle\ttitle_ipa\tname_variants\tlat\tlon\n"
+    geonames = tmp_path / "02_minimized_datasets" / "GeoNames-zh-ru"
+    geonames.mkdir(parents=True)
+    (geonames / "geonames_zh.tsv").write_text(header + "123\t北京\tbeijing\t\t39.9\t116.4\n", encoding="utf8")
+    wikidata = tmp_path / "02_minimized_datasets" / "Wikidata-zh-ru"
+    wikidata.mkdir(parents=True)
+    (wikidata / "wikidata_ru.tsv").write_text(header + "ru456\tПекин\tpekin\t\t39.9\t116.4\n", encoding="utf8")
+    em = tmp_path / "em" / "GeoNames-Wikidata-ru"
+    em.mkdir(parents=True)
+    (em / "geonames_wikidata_ru.tsv").write_text(
+        "geonames_id\twikidata_ru_id\twikidata_ids\n123\tru456\tQ1\n", encoding="utf8")
+
+    test_set = TestSetLoader(tmp_path).load(TestSetName.GEONAMES_WIKIDATA_RU)
+
+    assert test_set.dataset(DatasetName.GEONAMES_ZH).ids == ["123"]
+    assert test_set.dataset(DatasetName.WIKIDATA_RU).ids == ["ru456"]
+    assert test_set.links_between(DatasetName.GEONAMES_ZH, DatasetName.WIKIDATA_RU) == {("123", "ru456")}
+
+
 # ============================================================================ the real files
 @pytest.mark.parametrize("name", list(TestSetName), ids=lambda name: name.name)
 def test_the_datasets_in_the_repo_load_and_are_consistent(name):
@@ -227,6 +250,11 @@ def test_iterating_gives_every_source_record_with_its_candidate_records_in_order
 
 @pytest.mark.parametrize("name", list(TestSetName), ids=lambda name: name.name)
 def test_the_candidates_in_the_repo_load_and_refer_to_known_records(name):
+    if name is TestSetName.GEONAMES_WIKIDATA_RU:
+        from data_loader.candidates import candidates_path
+        from data_loader.loader import DATASETS_DIR
+        if not candidates_path(DATASETS_DIR, *name.datasets).exists():
+            pytest.skip("Generate GeoNames-Wikidata RU candidates with --export --testset geonames-ru")
     for candidate_set in TestSetLoader().load_candidates(name):
         assert list(candidate_set.candidates) == candidate_set.source.ids
         for target_ids in candidate_set.candidates.values():

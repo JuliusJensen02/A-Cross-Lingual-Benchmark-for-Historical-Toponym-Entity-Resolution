@@ -7,6 +7,7 @@ Link = tuple[tuple[DatasetName, str], tuple[DatasetName, str]]
 ID_COLUMNS = {
     TestSetName.PLEIADES_TRISMEGISTOS: ("pleiades_id", "trismegistos_id"),
     TestSetName.WIKIDATA_ZH_RU: ("id_1", "id_2"),
+    TestSetName.GEONAMES_WIKIDATA_RU: ("geonames_id", "wikidata_ru_id"),
 }
 
 

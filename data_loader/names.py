@@ -32,6 +32,8 @@ class TestSetName(Enum):
     MEHDIE = ((DatasetName.KIMA, DatasetName.YAQUT), "MEHDIE/em_propagated.csv")  # al-Thurayya is not used; see dataset_preparation/propagate_kima_matches.py
     PLEIADES_TRISMEGISTOS = ((DatasetName.PLEIADES, DatasetName.TRISMEGISTOS), "Pleades_Trismegistos/em.tsv")
     WIKIDATA_ZH_RU = ((DatasetName.WIKIDATA_ZH, DatasetName.WIKIDATA_RU), "Wikidata-zh-ru/em.tsv")
+    GEONAMES_WIKIDATA_RU = ((DatasetName.GEONAMES_ZH, DatasetName.WIKIDATA_RU),
+                            "GeoNames-Wikidata-ru/geonames_wikidata_ru.tsv")
 
     def __init__(self, datasets, ground_truth):
         self.datasets = datasets

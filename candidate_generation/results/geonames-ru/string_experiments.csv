@@ -1,0 +1,81 @@
+testset,max_km,mode,method,title_settings,phonetic_settings,top_k,candidates,links_found,links,PC,PQ,RR
+geonames-ru,100,both,QGrams,"q=3, t=0.4","q=3, t=0.4",1,105,67,200,0.335,0.638095,0.999989
+geonames-ru,100,both,QGrams,"q=3, t=0.4","q=3, t=0.4",3,127,71,200,0.355,0.559055,0.999987
+geonames-ru,100,both,QGrams,"q=3, t=0.4","q=3, t=0.4",5,130,71,200,0.355,0.546154,0.999986
+geonames-ru,100,both,QGrams,"q=3, t=0.4","q=3, t=0.4",10,130,71,200,0.355,0.546154,0.999986
+geonames-ru,100,both,QGrams,"q=3, t=0.4","q=3, t=0.6",1,96,64,200,0.32,0.666667,0.99999
+geonames-ru,100,both,QGrams,"q=3, t=0.4","q=3, t=0.6",3,115,68,200,0.34,0.591304,0.999988
+geonames-ru,100,both,QGrams,"q=3, t=0.4","q=3, t=0.6",5,117,68,200,0.34,0.581197,0.999988
+geonames-ru,100,both,QGrams,"q=3, t=0.4","q=3, t=0.6",10,117,68,200,0.34,0.581197,0.999988
+geonames-ru,100,both,QGrams,"q=3, t=0.6","q=3, t=0.4",1,81,56,200,0.28,0.691358,0.999992
+geonames-ru,100,both,QGrams,"q=3, t=0.6","q=3, t=0.4",3,93,58,200,0.29,0.623656,0.99999
+geonames-ru,100,both,QGrams,"q=3, t=0.6","q=3, t=0.4",5,96,58,200,0.29,0.604167,0.99999
+geonames-ru,100,both,QGrams,"q=3, t=0.6","q=3, t=0.4",10,96,58,200,0.29,0.604167,0.99999
+geonames-ru,100,both,QGrams,"q=3, t=0.6","q=3, t=0.6",1,36,31,200,0.155,0.861111,0.999996
+geonames-ru,100,both,QGrams,"q=3, t=0.6","q=3, t=0.6",3,38,31,200,0.155,0.815789,0.999996
+geonames-ru,100,both,QGrams,"q=3, t=0.6","q=3, t=0.6",5,38,31,200,0.155,0.815789,0.999996
+geonames-ru,100,both,QGrams,"q=3, t=0.6","q=3, t=0.6",10,38,31,200,0.155,0.815789,0.999996
+geonames-ru,100,both,PassJoin,tau=1,tau=1,1,79,48,200,0.24,0.607595,0.999992
+geonames-ru,100,both,PassJoin,tau=1,tau=1,3,92,48,200,0.24,0.521739,0.99999
+geonames-ru,100,both,PassJoin,tau=1,tau=1,5,92,48,200,0.24,0.521739,0.99999
+geonames-ru,100,both,PassJoin,tau=1,tau=1,10,92,48,200,0.24,0.521739,0.99999
+geonames-ru,100,both,PassJoin,tau=1,tau=2,1,477,90,200,0.45,0.188679,0.99995
+geonames-ru,100,both,PassJoin,tau=1,tau=2,3,837,94,200,0.47,0.112306,0.999913
+geonames-ru,100,both,PassJoin,tau=1,tau=2,5,909,94,200,0.47,0.10341,0.999905
+geonames-ru,100,both,PassJoin,tau=1,tau=2,10,952,94,200,0.47,0.098739,0.999901
+geonames-ru,100,both,PassJoin,tau=2,tau=1,1,452,92,200,0.46,0.20354,0.999953
+geonames-ru,100,both,PassJoin,tau=2,tau=1,3,693,94,200,0.47,0.135642,0.999928
+geonames-ru,100,both,PassJoin,tau=2,tau=1,5,743,94,200,0.47,0.126514,0.999923
+geonames-ru,100,both,PassJoin,tau=2,tau=1,10,774,94,200,0.47,0.121447,0.99992
+geonames-ru,100,both,PassJoin,tau=2,tau=2,1,532,97,200,0.485,0.182331,0.999945
+geonames-ru,100,both,PassJoin,tau=2,tau=2,3,936,101,200,0.505,0.107906,0.999903
+geonames-ru,100,both,PassJoin,tau=2,tau=2,5,1021,101,200,0.505,0.098923,0.999894
+geonames-ru,100,both,PassJoin,tau=2,tau=2,10,1070,101,200,0.505,0.094393,0.999889
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.2","n=2, threshold=0.2",1,1100,123,200,0.615,0.111818,0.999886
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.2","n=2, threshold=0.2",3,2681,133,200,0.665,0.049608,0.999721
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.2","n=2, threshold=0.2",5,3786,135,200,0.675,0.035658,0.999606
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.2","n=2, threshold=0.2",10,5620,136,200,0.68,0.024199,0.999416
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.2","n=2, threshold=0.3",1,990,123,200,0.615,0.124242,0.999897
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.2","n=2, threshold=0.3",3,2254,133,200,0.665,0.059006,0.999766
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.2","n=2, threshold=0.3",5,3030,135,200,0.675,0.044554,0.999685
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.2","n=2, threshold=0.3",10,4247,135,200,0.675,0.031787,0.999558
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.3","n=2, threshold=0.2",1,1038,123,200,0.615,0.118497,0.999892
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.3","n=2, threshold=0.2",3,2482,136,200,0.68,0.054795,0.999742
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.3","n=2, threshold=0.2",5,3461,138,200,0.69,0.039873,0.99964
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.3","n=2, threshold=0.2",10,5143,138,200,0.69,0.026833,0.999465
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.3","n=2, threshold=0.3",1,549,101,200,0.505,0.183971,0.999943
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.3","n=2, threshold=0.3",3,966,106,200,0.53,0.109731,0.9999
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.3","n=2, threshold=0.3",5,1105,106,200,0.53,0.095928,0.999885
+geonames-ru,100,both,MinHashLSH,"n=2, threshold=0.3","n=2, threshold=0.3",10,1207,106,200,0.53,0.087821,0.999875
+geonames-ru,100,both,TfidfKNN,k=3,k=3,1,1490,130,200,0.65,0.087248,0.999845
+geonames-ru,100,both,TfidfKNN,k=3,k=3,3,4427,154,200,0.77,0.034787,0.99954
+geonames-ru,100,both,TfidfKNN,k=3,k=3,5,5820,156,200,0.78,0.026804,0.999395
+geonames-ru,100,both,TfidfKNN,k=3,k=3,10,5952,159,200,0.795,0.026714,0.999381
+geonames-ru,100,both,TfidfKNN,k=3,k=5,1,1490,130,200,0.65,0.087248,0.999845
+geonames-ru,100,both,TfidfKNN,k=3,k=5,3,4427,154,200,0.77,0.034787,0.99954
+geonames-ru,100,both,TfidfKNN,k=3,k=5,5,7227,157,200,0.785,0.021724,0.999249
+geonames-ru,100,both,TfidfKNN,k=3,k=5,10,8260,163,200,0.815,0.019734,0.999141
+geonames-ru,100,both,TfidfKNN,k=5,k=3,1,1490,130,200,0.65,0.087248,0.999845
+geonames-ru,100,both,TfidfKNN,k=5,k=3,3,4427,154,200,0.77,0.034787,0.99954
+geonames-ru,100,both,TfidfKNN,k=5,k=3,5,7166,159,200,0.795,0.022188,0.999255
+geonames-ru,100,both,TfidfKNN,k=5,k=3,10,8040,166,200,0.83,0.020647,0.999164
+geonames-ru,100,both,TfidfKNN,k=5,k=5,1,1490,130,200,0.65,0.087248,0.999845
+geonames-ru,100,both,TfidfKNN,k=5,k=5,3,4427,154,200,0.77,0.034787,0.99954
+geonames-ru,100,both,TfidfKNN,k=5,k=5,5,7250,157,200,0.785,0.021655,0.999246
+geonames-ru,100,both,TfidfKNN,k=5,k=5,10,9349,168,200,0.84,0.01797,0.999028
+geonames-ru,100,both,LMKNNSearch,k=3,k=3,1,1497,159,200,0.795,0.106212,0.999844
+geonames-ru,100,both,LMKNNSearch,k=3,k=3,3,4491,177,200,0.885,0.039412,0.999533
+geonames-ru,100,both,LMKNNSearch,k=3,k=3,5,6841,180,200,0.9,0.026312,0.999289
+geonames-ru,100,both,LMKNNSearch,k=3,k=3,10,7202,182,200,0.91,0.025271,0.999251
+geonames-ru,100,both,LMKNNSearch,k=3,k=5,1,1497,159,200,0.795,0.106212,0.999844
+geonames-ru,100,both,LMKNNSearch,k=3,k=5,3,4491,177,200,0.885,0.039412,0.999533
+geonames-ru,100,both,LMKNNSearch,k=3,k=5,5,7485,181,200,0.905,0.024182,0.999222
+geonames-ru,100,both,LMKNNSearch,k=3,k=5,10,9514,184,200,0.92,0.01934,0.999011
+geonames-ru,100,both,LMKNNSearch,k=5,k=3,1,1497,159,200,0.795,0.106212,0.999844
+geonames-ru,100,both,LMKNNSearch,k=5,k=3,3,4491,177,200,0.885,0.039412,0.999533
+geonames-ru,100,both,LMKNNSearch,k=5,k=3,5,7485,181,200,0.905,0.024182,0.999222
+geonames-ru,100,both,LMKNNSearch,k=5,k=3,10,9520,187,200,0.935,0.019643,0.99901
+geonames-ru,100,both,LMKNNSearch,k=5,k=5,1,1497,159,200,0.795,0.106212,0.999844
+geonames-ru,100,both,LMKNNSearch,k=5,k=5,3,4491,177,200,0.885,0.039412,0.999533
+geonames-ru,100,both,LMKNNSearch,k=5,k=5,5,7485,182,200,0.91,0.024315,0.999222
+geonames-ru,100,both,LMKNNSearch,k=5,k=5,10,11376,188,200,0.94,0.016526,0.998817

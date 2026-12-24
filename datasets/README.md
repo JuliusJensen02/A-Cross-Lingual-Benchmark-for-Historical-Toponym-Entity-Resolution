@@ -1,12 +1,13 @@
 # Datasets
 
-Three test sets of historical toponyms, each two or three gazetteers plus the golden links between them:
+Test sets of historical toponyms, each two or three gazetteers plus the golden links between them:
 
 | Test set | Datasets | Folder |
 |---|---|---|
 | MEHDIE | Kima, Yaqut, al-Thurayya | `MEHDIE/` |
 | Pleiades-Trismegistos | Pleiades, Trismegistos | `Pleades_Trismegistos/` |
 | Wikidata zh-ru | Wikidata Chinese, Wikidata Russian | `Wikidata-zh-ru/` |
+| GeoNames zh-Wikidata ru | GeoNames Chinese, Wikidata Russian | `GeoNames-Wikidata-ru/` |
 
 The datasets are loaded with `data_loader` (`TestSetLoader().load(TestSetName.MEHDIE)`); `data_loader/names.py`
 lists every dataset and test set with its files.
@@ -22,8 +23,12 @@ lists every dataset and test set with its files.
 | `03_candidate_generation/` | the candidates of every pair of datasets: `{"candidates": {source id: [target ids, best first]}}` | `candidate_generation/main.py --export` |
 | `04_train_validation_test/` | the labelled candidates split 60/20/20 per test set: `source_dataset, source_id, target_dataset, target_id, label` | `dataset_preparation/create_train_validation_test_sets.py` |
 
+Generate all splits with `python -m dataset_preparation.create_train_validation_test_sets`, or only GeoNames
+Chinese–Wikidata Russian with `python -m dataset_preparation.create_train_validation_test_sets --testset geonames-ru`.
+
 The golden links: `em/MEHDIE/em_propagated.csv`, `em/Pleades_Trismegistos/em.tsv` (`pleiades_id`,
-`trismegistos_id`) and `em/Wikidata-zh-ru/em.tsv` (`id_1`, `id_2`).
+`trismegistos_id`), `em/Wikidata-zh-ru/em.tsv` (`id_1`, `id_2`) and
+`em/GeoNames-Wikidata-ru/geonames_wikidata_ru.tsv` (`geonames_id`, `wikidata_ru_id`, `wikidata_ids`).
 
 `00_original_datasets/GeoNames-zh-ru/geonames_zh.tsv` contains 15,000 GeoNames populated-place features (feature
 class `P`, such as cities, towns, and villages) with Chinese-script alternate names inside the inclusive coordinate

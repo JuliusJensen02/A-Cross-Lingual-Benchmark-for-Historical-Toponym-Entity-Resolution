@@ -37,9 +37,12 @@ datasets/00_original_datasets ─► 01_cleaned_datasets ─► 02_minimized_dat
    under the same column names in every dataset. See [datasets/README.md](datasets/README.md).
 2. **Candidate generation** (`candidate_generation/`): the experiment that chose how to pick the record pairs
    worth comparing, using only the title, its IPA and the coordinates, and the chosen pipeline that writes the
-   candidates (`python -m candidate_generation.main --export`).
+   candidates (`python -m candidate_generation.main --export`). Run it for the GeoNames Chinese–Wikidata Russian
+   pair only with `python -m candidate_generation.main --export --testset geonames-ru`.
 3. **Train / validation / test splits** (`dataset_preparation/create_train_validation_test_sets.py`): the
    candidates of each test set, labelled with the golden links in `datasets/em/`, split 60/20/20 by query record.
+   To generate only the GeoNames Chinese–Wikidata Russian splits, run
+   `python -m dataset_preparation.create_train_validation_test_sets --testset geonames-ru`.
 4. **Entity matching** (`entity_matching/`): the experiment. Every matching method is run on the test split of
    every test set, for every combination of attribute categories.
 

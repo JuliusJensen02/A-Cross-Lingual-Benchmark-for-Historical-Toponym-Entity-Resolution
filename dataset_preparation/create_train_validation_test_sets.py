@@ -1,6 +1,7 @@
 """Split the stored candidates of every test set into train, validation and test sets.
 
     python -m dataset_preparation.create_train_validation_test_sets
+    python -m dataset_preparation.create_train_validation_test_sets --testset geonames-ru
 
 Reads the candidates in datasets/03_candidate_generation/ and writes
 datasets/04_train_validation_test/<test set>/{train,validation,test}.tsv, one row per query-candidate:
@@ -11,6 +12,7 @@ All candidates of one query record go to the same split. Records with and withou
 candidates are split separately, so every split gets its share of the matches. The candidates of a query record
 are shuffled, so the golden link is not always the first candidate (the LLM would see that).
 """
+import argparse
 import csv
 import random
 from pathlib import Path
@@ -22,6 +24,12 @@ SPLIT = (0.6, 0.2, 0.2)  # train, validation, test
 HARD_NEGATIVES_PER_RECORD = 20  # per query record and candidate set, best score first
 SEED = 42
 EXCLUDED_DATASETS = {DatasetName.THURAYYA}  # candidate sets with one of these datasets are left out
+TESTSETS = {
+    "mehdie": TestSetName.MEHDIE,
+    "pleiades-tm": TestSetName.PLEIADES_TRISMEGISTOS,
+    "zh-ru": TestSetName.WIKIDATA_ZH_RU,
+    "geonames-ru": TestSetName.GEONAMES_WIKIDATA_RU,
+}
 
 # One labelled query-candidate: (source dataset, source id, target dataset, target id, is golden link)
 Row = tuple[DatasetName, str, DatasetName, str, bool]
@@ -78,7 +86,12 @@ def save(test_set: TestSetName, name: str, rows: list[Row]):
 
 
 def main():
-    for test_set in TestSetName:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--testset", nargs="+", choices=list(TESTSETS), default=list(TESTSETS),
+                    help="only generate splits for these test sets (default: all)")
+    args = ap.parse_args()
+    for name in args.testset:
+        test_set = TESTSETS[name]
         splits = split(rows_per_query_record(test_set))
         for name, rows in zip(("train", "validation", "test"), splits):
             save(test_set, name, rows)
