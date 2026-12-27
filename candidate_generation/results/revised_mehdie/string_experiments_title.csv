@@ -1,0 +1,29 @@
+testset,max_km,mode,method,title_settings,phonetic_settings,top_k,candidates,links_found,links,PC,PQ,RR
+mehdie,100,title,QGrams,"q=3, t=0.4",,1,1231,7,83,0.0843,0.005686,0.999988
+mehdie,100,title,QGrams,"q=3, t=0.4",,3,3237,9,83,0.1084,0.00278,0.999967
+mehdie,100,title,QGrams,"q=3, t=0.4",,5,4935,9,83,0.1084,0.001824,0.99995
+mehdie,100,title,QGrams,"q=3, t=0.4",,10,8398,12,83,0.1446,0.001429,0.999915
+mehdie,100,title,QGrams,"q=3, t=0.6",,1,660,7,83,0.0843,0.010606,0.999993
+mehdie,100,title,QGrams,"q=3, t=0.6",,3,1705,8,83,0.0964,0.004692,0.999983
+mehdie,100,title,QGrams,"q=3, t=0.6",,5,2550,8,83,0.0964,0.003137,0.999974
+mehdie,100,title,QGrams,"q=3, t=0.6",,10,4226,11,83,0.1325,0.002603,0.999957
+mehdie,100,title,PassJoin,tau=1,,1,1409,9,83,0.1084,0.006388,0.999986
+mehdie,100,title,PassJoin,tau=1,,3,3975,11,83,0.1325,0.002767,0.99996
+mehdie,100,title,PassJoin,tau=1,,5,6406,13,83,0.1566,0.002029,0.999935
+mehdie,100,title,PassJoin,tau=1,,10,12124,16,83,0.1928,0.00132,0.999877
+mehdie,100,title,PassJoin,tau=2,,1,2755,11,83,0.1325,0.003993,0.999972
+mehdie,100,title,PassJoin,tau=2,,3,7904,14,83,0.1687,0.001771,0.99992
+mehdie,100,title,PassJoin,tau=2,,5,12835,15,83,0.1807,0.001169,0.99987
+mehdie,100,title,PassJoin,tau=2,,10,24639,21,83,0.253,0.000852,0.999751
+mehdie,100,title,MinHashLSH,"n=2, threshold=0.2",,1,6118,17,83,0.2048,0.002779,0.999938
+mehdie,100,title,MinHashLSH,"n=2, threshold=0.2",,3,18256,27,83,0.3253,0.001479,0.999815
+mehdie,100,title,MinHashLSH,"n=2, threshold=0.2",,5,30313,33,83,0.3976,0.001089,0.999693
+mehdie,100,title,MinHashLSH,"n=2, threshold=0.2",,10,60206,38,83,0.4578,0.000631,0.999391
+mehdie,100,title,MinHashLSH,"n=2, threshold=0.3",,1,5478,18,83,0.2169,0.003286,0.999945
+mehdie,100,title,MinHashLSH,"n=2, threshold=0.3",,3,15739,26,83,0.3133,0.001652,0.999841
+mehdie,100,title,MinHashLSH,"n=2, threshold=0.3",,5,25372,30,83,0.3614,0.001182,0.999743
+mehdie,100,title,MinHashLSH,"n=2, threshold=0.3",,10,47517,33,83,0.3976,0.000694,0.999519
+mehdie,100,title,TfidfKNN,k=3,,1,6203,13,83,0.1566,0.002096,0.999937
+mehdie,100,title,TfidfKNN,k=3,,3,18609,19,83,0.2289,0.001021,0.999812
+mehdie,100,title,TfidfKNN,k=3,,5,18609,19,83,0.2289,0.001021,0.999812
+mehdie,100,title,TfidfKNN,k=3,,10,18609,19,83,0.2289,0.001021,0.999812
