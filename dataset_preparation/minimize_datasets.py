@@ -89,6 +89,21 @@ CLEANED_GEONAMES_FIELDS = [
     "description",
 ]
 
+GEONAMES_FEATURE_CLASS_NAMES = {
+    "P": "Populated place",
+}
+GEONAMES_FEATURE_CODE_NAMES = {
+    "PPL": "Populated place",
+    "PPLA": "Seat of a first-order administrative division",
+    "PPLA2": "Seat of a second-order administrative division",
+    "PPLA3": "Seat of a third-order administrative division",
+    "PPLA4": "Seat of a fourth-order administrative division",
+    "PPLC": "Capital of a political entity",
+    "PPLF": "Farm village",
+    "PPLL": "Populated locality",
+    "PPLX": "Section of populated place",
+}
+
 
 def combine(row, fields):
     """Join non-empty source values, omitting exact duplicates."""
@@ -98,6 +113,25 @@ def combine(row, fields):
         if value and value not in values:
             values.append(value)
     return VALUE_SEPARATOR.join(values)
+
+
+def geonames_types(row):
+    """Translate the populated-place class and feature code into readable descriptions."""
+    descriptions = []
+    for field, names in (
+        ("feature_class", GEONAMES_FEATURE_CLASS_NAMES),
+        ("feature_code", GEONAMES_FEATURE_CODE_NAMES),
+    ):
+        code = (row.get(field) or "").strip()
+        if not code:
+            continue
+        try:
+            description = names[code]
+        except KeyError:
+            raise ValueError(f"Unknown GeoNames {field}: {code!r}") from None
+        if description not in descriptions:
+            descriptions.append(description)
+    return VALUE_SEPARATOR.join(descriptions)
 
 
 def normalize_description(value):
@@ -249,7 +283,7 @@ def transform(filename, row):
             name_variants=row.get("name_variants", ""),
             country=row.get("country_code", ""),
             population=row.get("population", ""),
-            types=combine(row, ["feature_class", "feature_code"]),
+            types=geonames_types(row),
             description=normalize_description(row.get("description", "")),
         )
     else:

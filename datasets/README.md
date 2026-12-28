@@ -101,6 +101,10 @@ with ` | `. The regular `kima.tsv` remains unchanged and continues to use record
 | `types` | `place_types` | `status` | `types` | - | `feature_class`, `feature_code` |
 | other | `details`, `description` | `text_snippets` | `description` | `wiki_title`, `capital`, `neighbours`, `population`, `inception`, `dissolved`, `instance_of_label`, `described_by`, `description` | `population`, `description` |
 
+For GeoNames, the minimized `types` values use the human-readable descriptions of the feature class and feature code
+(for example, `Populated place | Seat of a first-order administrative division`), based on the
+[GeoNames feature-code list](https://www.geonames.org/export/codes.html). Repeated descriptions are included once.
+
 ## Attribute categories
 
 Entity matching varies which attribute categories the methods see (`DATASET_CATEGORIES` in

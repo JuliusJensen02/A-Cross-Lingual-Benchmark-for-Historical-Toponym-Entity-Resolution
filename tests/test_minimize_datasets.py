@@ -130,9 +130,21 @@ def test_geonames_row_uses_the_matching_schema_and_combines_geoname_name():
     assert result["title_ipa"] == "kandushi"
     assert result["name_variants"] == "Kunduz"
     assert result["country"] == "AF"
-    assert result["types"] == "P | PPLA"
+    assert result["types"] == "Populated place | Seat of a first-order administrative division"
     assert result["description"] == "A place summary."
     assert "wikidata_ids" not in result
+
+
+def test_geonames_types_are_descriptive_and_deduplicated():
+    assert transform("geonames_zh.tsv", {"feature_class": "P", "feature_code": "PPL"})["types"] == \
+        "Populated place"
+    assert transform("geonames_zh.tsv", {"feature_class": "P", "feature_code": "PPLA2"})["types"] == \
+        "Populated place | Seat of a second-order administrative division"
+
+
+def test_geonames_types_reject_unknown_codes():
+    with pytest.raises(ValueError, match="Unknown GeoNames feature_code"):
+        transform("geonames_zh.tsv", {"feature_class": "P", "feature_code": "UNKNOWN"})
 
 
 def test_clean_geonames_drops_ascii_name_and_adds_ipa(tmp_path):
