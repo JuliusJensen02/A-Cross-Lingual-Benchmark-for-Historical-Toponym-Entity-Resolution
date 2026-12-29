@@ -1,6 +1,7 @@
 import pytest
 
 from data_loader import DatasetName, TestSetName
+from entity_matching.config import REVISED_MEHDIE
 from entity_matching.data_preparation import CATEGORIES, DATASET_CATEGORIES, load_pairs
 
 
@@ -33,6 +34,14 @@ def test_pleiades_and_trismegistos_descriptions_are_aligned_onto_description():
     assert not any(record.details or record.text_snippets for record in records)
     assert {record.dataset for record in records if record.description} == {DatasetName.PLEIADES,
                                                                             DatasetName.TRISMEGISTOS}
+
+
+def test_revised_mehdie_uses_its_own_prepared_split():
+    pairs = load_pairs(REVISED_MEHDIE, [])
+
+    assert pairs
+    assert all(pair.query.dataset is DatasetName.KIMA for pair in pairs)
+    assert all(candidate.dataset is DatasetName.YAQUT for pair in pairs for candidate in pair.candidates)
 
 
 def test_an_unknown_category_or_split_is_rejected():

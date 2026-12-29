@@ -5,6 +5,7 @@ import pytest
 
 from data_loader import DatasetName, Record, TestSetName
 from entity_matching import run
+from entity_matching.config import REVISED_MEHDIE
 from entity_matching.data_preparation import Pair
 from entity_matching.methods.llm.llm import LLMError
 
@@ -25,7 +26,7 @@ def runs(monkeypatch, tmp_path):
 
     monkeypatch.setattr(run, "RESULTS_DIR", tmp_path)
     monkeypatch.setattr(run, "COMBINATIONS", [["name_variants"], []])
-    monkeypatch.setattr(run, "TEST_SETS", [TestSetName.MEHDIE])
+    monkeypatch.setattr(run, "RUN_TEST_SETS", [TestSetName.MEHDIE])
     monkeypatch.setattr(run, "SEEDS", [13, 42])
     monkeypatch.setattr(run, "load_pairs", lambda *args, **kwargs: [pair])
     monkeypatch.setattr(run, "PREDICTORS", {method: predictor(method) for method in run.METHODS})
@@ -51,6 +52,15 @@ def test_a_second_start_runs_nothing_again(runs):
 
     run.main(["ditto", "llm_llama"])
     assert runs == []
+
+
+def test_only_selected_test_sets_are_run(runs, tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "RUN_TEST_SETS", [TestSetName.MEHDIE, REVISED_MEHDIE])
+
+    run.main(["ditto"], test_sets=[REVISED_MEHDIE])
+
+    with open(tmp_path / "ditto.csv", encoding="utf-8") as file:
+        assert {row["dataset"] for row in csv.DictReader(file)} == {"REVISED_MEHDIE"}
 
 
 def test_an_llm_that_keeps_failing_is_stopped_and_the_others_go_on(runs, tmp_path):

@@ -3,6 +3,8 @@
     python -m entity_matching.train                        # first, for the trained methods (GPU)
     python -m entity_matching.run --methods trained        # bi-encoder, DeepER, Ditto (GPU)
     python -m entity_matching.run --methods llm            # the three LLMs (only calls, no GPU)
+    python -m entity_matching.run --methods llm --test-sets GEONAMES_WIKIDATA_RU REVISED_MEHDIE
+    python -m entity_matching.run --methods llm --test-sets GEONAMES_WIKIDATA_RU REVISED_MEHDIE --llm-runs 1 2 3
     python -m entity_matching.run --methods llm_llama      # one method; without --methods: every method
     python -m entity_matching.run --methods trained --seeds 42   # only these seeds (default: SEEDS in config.py)
     python -m entity_matching.run --methods llm_openai llm_anthropic --llm-runs 2 3   # repeat the LLM runs
@@ -21,7 +23,7 @@ import os
 import sys
 
 from entity_matching.config import (
-    BETA, COMBINATIONS, METHOD_GROUPS, METHODS, RESULTS_DIR, SEEDS, TEST_SETS, TRAINED_METHODS, combination_name,
+    BETA, COMBINATIONS, METHOD_GROUPS, METHODS, RESULTS_DIR, RUN_TEST_SETS, SEEDS, TRAINED_METHODS, combination_name,
     combination_number,
 )
 from entity_matching.data_preparation import load_pairs
@@ -72,13 +74,15 @@ def append_row(method: str, row: dict):
         os.fsync(file.fileno())
 
 
-def main(methods: list[str], seeds: list[int] | None = None, llm_runs: list[int] | None = None):
+def main(methods: list[str], seeds: list[int] | None = None, llm_runs: list[int] | None = None,
+         test_sets=None):
     llm_seeds = ["" if run == 1 else run for run in (llm_runs or [1])]  # run 1 keeps the empty seed of before
+    selected_test_sets = test_sets if test_sets is not None else RUN_TEST_SETS
     done = set().union(*(finished_runs(method) for method in methods))
     stopped = set()  # methods whose calls keep failing: not tried again until the next start
     # Combination by combination, so combination 1 (every category) is run for every test set and method first.
     for combination in COMBINATIONS:
-        for test_set in TEST_SETS:
+        for test_set in selected_test_sets:
             pairs = true_pairs = None
             for method in methods:
                 for seed in (seeds or SEEDS) if method in TRAINED_METHODS else llm_seeds:
@@ -126,7 +130,11 @@ if __name__ == "__main__":
     parser.add_argument("--llm-runs", nargs="+", type=int, default=[1],
                         help="run numbers of the LLMs (default: 1); 2 3 repeats every LLM run twice, each with "
                              "its own answers in llm_answers/<provider>/run<N>/")
+    parser.add_argument("--test-sets", nargs="+", choices=[test_set.name for test_set in RUN_TEST_SETS],
+                        help="test sets to run (default: every test set)")
     args = parser.parse_args()
     if any(run < 1 for run in args.llm_runs):
         parser.error("--llm-runs must be 1 or higher")
-    sys.exit(main(parse_methods(args.methods), args.seeds, args.llm_runs))
+    test_sets_by_name = {test_set.name: test_set for test_set in RUN_TEST_SETS}
+    selected_test_sets = [test_sets_by_name[name] for name in args.test_sets] if args.test_sets else None
+    sys.exit(main(parse_methods(args.methods), args.seeds, args.llm_runs, selected_test_sets))

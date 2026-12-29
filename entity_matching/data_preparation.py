@@ -87,7 +87,8 @@ def load_pairs(test_set: TestSetName, attribute_categories: list[str], split: st
     if split not in SPLITS:
         raise ValueError(f"Unknown split '{split}'. Valid: {list(SPLITS)}")
 
-    path = DATASETS_ROOT / "04_train_validation_test" / test_set.datasets[0].folder / f"{split}.tsv"
+    split_folder = getattr(test_set, "split_folder", test_set.datasets[0].folder)
+    path = DATASETS_ROOT / "04_train_validation_test" / split_folder / f"{split}.tsv"
     rows = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False, encoding="utf-8-sig")
 
     # One Pair per (source dataset, source id, target dataset), in file order.
@@ -97,18 +98,25 @@ def load_pairs(test_set: TestSetName, attribute_categories: list[str], split: st
     for source_label, source_id, target_label, target_id, label in zip(*(rows[c] for c in columns)):
         key = (source_label, source_id, target_label)
         if key not in pairs:
-            query = _load_records(_DATASETS_BY_LABEL[source_label])[source_id]
+            query = _load_records(_DATASETS_BY_LABEL[source_label], test_set)[source_id]
             pairs[key] = Pair(_align(_keep_categories(query, attribute_categories), aligned), [], [])
-        candidate = _load_records(_DATASETS_BY_LABEL[target_label])[target_id]
+        candidate = _load_records(_DATASETS_BY_LABEL[target_label], test_set)[target_id]
         pairs[key].candidates.append(_align(_keep_categories(candidate, attribute_categories), aligned))
         pairs[key].labels.append(label == "1")
     return list(pairs.values())
 
 
 @lru_cache(maxsize=None)
-def _load_records(dataset: DatasetName) -> dict[str, Record]:
+def _load_records(dataset: DatasetName, test_set: TestSetName) -> dict[str, Record]:
     """All records of a dataset with all their fields, by id. Language tags are removed from the names."""
-    path = DATASETS_ROOT / "02_minimized_datasets" / dataset.folder / dataset.file
+    if test_set.name == "REVISED_MEHDIE":
+        file_name = {
+            DatasetName.KIMA: "kima_by_src_id.tsv",
+            DatasetName.YAQUT: "yaqut_with_descriptions.tsv",
+        }[dataset]
+        path = DATASETS_ROOT / "02_minimized_datasets" / "revised_mehdie" / file_name
+    else:
+        path = DATASETS_ROOT / "02_minimized_datasets" / dataset.folder / dataset.file
     rows = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False, encoding="utf-8-sig")
     for field in _NAME_FIELDS:
         if field in rows:

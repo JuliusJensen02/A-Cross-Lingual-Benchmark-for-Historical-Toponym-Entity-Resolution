@@ -95,6 +95,9 @@ skipped, and every LLM answer is saved the moment it arrives in `entity_matching
 to continue on another computer). The trained methods run once per seed in `SEEDS` (7, 13, 42; `--seeds 42`
 runs only some), the LLMs once; `--llm-runs 2 3` repeats the LLM runs, with the run number in the `seed`
 column (empty = run 1) and the answers in `llm_answers/<provider>/run<N>/`.
+Use `--test-sets` to limit the run; for example, `python -m entity_matching.run --methods llm --test-sets
+GEONAMES_WIKIDATA_RU REVISED_MEHDIE --llm-runs 1 2 3` runs all three LLMs on those two test sets for three
+independent runs. The revised MEHDIE split is stored separately from the original MEHDIE split.
 
 Results are precision, recall, F1 and F-beta (beta = 5) over the candidates of the test split; golden links
 missed by candidate generation are not counted. Recall is therefore the share of the golden links that survived

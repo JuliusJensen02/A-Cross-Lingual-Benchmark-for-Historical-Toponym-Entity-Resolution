@@ -1,10 +1,11 @@
 """Settings of the entity matching experiment (entity_matching/train.py and entity_matching/run.py)."""
 import os
+from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from data_loader import TestSetName
+from data_loader import DatasetName, TestSetName
 
 load_dotenv()
 
@@ -16,6 +17,17 @@ RESULTS_DIR = ROOT / "results"                      # one <method>.csv per metho
 LLM_ANSWERS_DIR = RESULTS_DIR / "llm_answers"       # every LLM answer, saved as it arrives (see methods/llm/answers.py)
 
 TEST_SETS = list(TestSetName)
+
+
+@dataclass(frozen=True)
+class MatchingTestSet:
+    name: str
+    datasets: tuple[DatasetName, DatasetName]
+    split_folder: str
+
+
+REVISED_MEHDIE = MatchingTestSet("REVISED_MEHDIE", (DatasetName.KIMA, DatasetName.YAQUT), "revised_mehdie")
+RUN_TEST_SETS = [*TEST_SETS, REVISED_MEHDIE]
 
 # The combinations of attribute categories, in run order (see DATASET_CATEGORIES in
 # entity_matching/data_preparation.py). The title (the "name" category) is always included, so it is not listed;
